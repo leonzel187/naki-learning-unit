@@ -1,0 +1,25 @@
+# The repository holds the product (learning-unit, the built package, the test tools) and the README.
+# Everything below is the team's working material and is not published.
+
+# Course documents, QA forms and the AI work log (submitted separately, not on GitHub)
+/docs/
+
+# Design drafts, mockups and original images
+/design/
+
+# Old archives of earlier versions
+/learning-unit.zip
+/v2.zip
+
+# AI assistant settings and instructions
+/CLAUDE.md
+/.claude/
+
+# Editor settings
+.idea/
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,1726 @@
+/* ==========================================================================
+   Naki learning unit - main stylesheet
+   Loaded after Bootstrap 5.3 (RTL build). Bootstrap gives the grid, navbar,
+   tabs, form controls and buttons. This file sets the brand look on top of it.
+
+   Contents
+   1. Design variables
+   2. Base and Bootstrap settings
+   3. Shared pieces (icons, chips, buttons, photos, focus)
+   4. Header: navigation, intro, route
+   5. Content sections and cards
+   6. Corridor stage (interactive component)
+   7. Answer choices and feedback
+   8. Assessment form
+   9. Footer
+   10. Wider screens
+   11. Hover and reduced motion
+   ========================================================================== */
+
+/* ---------- 1. Design variables ---------- */
+:root {
+  /* Brand colors. The "-rgb" versions are for shadows with transparency. */
+  --color-ink: #13232E;
+  --color-ink-soft: #1C3140;
+  --color-brand: #FFC72C;
+  --color-brand-hover: #FFD75E;
+  --color-brand-soft: #FFF3C4;
+  --color-accent: #0E5A78;
+  --ink-rgb: 19, 35, 46;
+  --brand-rgb: 255, 199, 44;
+  --accent-rgb: 14, 90, 120;
+  --white-rgb: 255, 255, 255;
+  --error-rgb: 140, 42, 8;
+
+  /* Colors of the picture legend (taken from the illustrations) */
+  --color-map-wet: #A9D8F2;
+  --color-map-wet-edge: #5FA9D0;
+  --color-map-cable: #C4421A;
+
+  /* Surfaces and lines */
+  --color-page: #F3F5F7;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EAEEF1;
+  --color-line: #D9DFE4;
+  --color-control-border: #8493A0;
+
+  /* Text */
+  --color-text: var(--color-ink);
+  --color-text-muted: #3C4A54;
+  --color-text-soft: #44525C;
+  --color-text-on-dark-muted: #C5D0D8;
+  --color-error: rgb(var(--error-rgb));
+
+  /* Feedback tones: border color, background, text */
+  --tone-correct: #0E5A78;
+  --tone-correct-bg: #E3F1F7;
+  --tone-correct-text: #0B3F55;
+  --tone-partial: #8A6200;
+  --tone-partial-bg: #FFF3C4;
+  --tone-partial-text: #4D3600;
+  --tone-wrong: #A3320B;
+  --tone-wrong-bg: #FCE9E1;
+  --tone-wrong-text: #6E2106;
+  --tone-missing: #44525C;
+  --tone-missing-bg: #EAEEF1;
+  --tone-missing-text: #13232E;
+
+  /* Typography. The larger sizes grow with the screen width. */
+  --font-main: 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --fs-xs: 0.875rem;
+  --fs-sm: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  --fs-2xl: clamp(1.375rem, 1.2rem + 1vw, 1.75rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 2.2vw, 2.875rem);
+  --fs-h1: clamp(2.25rem, 1.3rem + 4.2vw, 4rem);
+
+  /* Shape */
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 62.5rem;
+  --border-thin: 0.0625rem;
+  --border-mid: 0.125rem;
+  --border-thick: 0.1875rem;
+
+  /* Shadows */
+  --shadow-card: 0 0.0625rem 0.125rem rgba(var(--ink-rgb), 0.05), 0 0.625rem 1.75rem rgba(var(--ink-rgb), 0.06);
+  --shadow-photo: 0 0.125rem 0.25rem rgba(var(--ink-rgb), 0.08), 0 1.125rem 2.75rem rgba(var(--ink-rgb), 0.14);
+  --shadow-float: 0 0.75rem 1.875rem rgba(var(--ink-rgb), 0.3);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 120ms;
+  --duration-base: 150ms;
+  --duration-slow: 250ms;
+
+  /* Layout */
+  --header-height: 4rem;
+  --section-space: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --touch-target: 2.75rem;
+  --focus-color: var(--color-accent);
+  --focus-offset: 0.1875rem;
+
+  /* Bootstrap's own variables, pointed at the brand values */
+  --bs-body-font-family: var(--font-main);
+  --bs-body-font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --bs-body-line-height: 1.6;
+  --bs-body-color: var(--color-text);
+  --bs-body-bg: var(--color-page);
+  --bs-link-color-rgb: var(--ink-rgb);
+  --bs-link-hover-color-rgb: var(--accent-rgb);
+}
+
+/* ---------- 2. Base and Bootstrap settings ---------- */
+html {
+  /* Anchor links stop below the fixed navigation bar */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  padding-top: var(--header-height);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.container {
+  --bs-gutter-x: 2rem;
+}
+
+/* Elements that only receive focus from a script (skip link target, headings, results) */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ---------- 3. Shared pieces ---------- */
+
+/* Icons come from the SVG sprite in index.html and take the text color */
+/* An arrow that means "forward" is drawn pointing left, which is forward in Hebrew.
+   In a left-to-right language it is turned over. */
+[dir="ltr"] .icon--directional {
+  transform: scaleX(-1);
+}
+
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--sm {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.icon--lg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.icon--goal {
+  width: 1.625rem;
+  height: 1.625rem;
+  color: var(--color-accent);
+}
+
+.skip-link {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: -5rem;
+  z-index: 1100;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  color: var(--color-surface);
+}
+
+.section-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-brand);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.section-chip--brand {
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-photo);
+}
+
+/* Buttons: Bootstrap's .btn, restyled through its own variables.
+   The hard shadow under the button collapses when it is pressed. */
+.btn-brand,
+.btn-plain {
+  --btn-press-depth: 0.25rem;
+  --bs-btn-padding-x: 1.75rem;
+  --bs-btn-padding-y: 0;
+  --bs-btn-font-size: var(--fs-lg);
+  --bs-btn-font-weight: 800;
+  --bs-btn-color: var(--color-ink);
+  --bs-btn-bg: var(--color-brand);
+  --bs-btn-border-color: var(--color-ink);
+  --bs-btn-border-width: var(--border-thick);
+  --bs-btn-border-radius: var(--radius-md);
+  --bs-btn-hover-color: var(--color-ink);
+  --bs-btn-hover-bg: var(--bs-btn-bg);
+  --bs-btn-hover-border-color: var(--color-ink);
+  --bs-btn-active-color: var(--color-ink);
+  --bs-btn-active-bg: var(--bs-btn-bg);
+  --bs-btn-active-border-color: var(--color-ink);
+  --bs-btn-focus-box-shadow: 0 var(--btn-press-depth) 0 var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  box-shadow: 0 var(--btn-press-depth) 0 var(--color-ink);
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), background-color var(--duration-base) ease;
+}
+
+.btn-brand:active,
+.btn-plain:active {
+  transform: translateY(var(--btn-press-depth));
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+.btn-plain {
+  --bs-btn-bg: var(--color-surface);
+}
+
+.btn-compact {
+  --btn-press-depth: 0.1875rem;
+  --bs-btn-padding-x: 1.125rem;
+  --bs-btn-font-size: var(--fs-sm);
+  --bs-btn-border-width: var(--border-mid);
+  min-height: var(--touch-target);
+}
+
+/* One focus ring for every control. Dark areas change --focus-color to white. */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.btn-check:focus-visible + .btn,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+.choice:has(input:focus-visible),
+.quiz .form-control:focus {
+  outline: var(--border-thick) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---------- 4. Header: navigation, intro, route ---------- */
+.site-nav {
+  --bs-navbar-padding-y: 0.5rem;
+  --bs-navbar-nav-link-padding-x: 1rem;
+  --bs-navbar-brand-padding-y: 0;
+  --bs-navbar-active-color: var(--color-ink);
+  min-height: var(--header-height);
+  border-bottom: var(--border-thin) solid var(--color-line);
+  background: var(--color-surface);
+  box-shadow: 0 0.375rem 1.125rem rgba(var(--ink-rgb), 0.07);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.brand__logo {
+  display: block;
+  width: auto;
+  height: 2.75rem;
+}
+
+.brand__tagline {
+  display: none;
+  padding-inline-start: 0.75rem;
+  border-inline-start: var(--border-mid) solid var(--color-line);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* Language switch: the languages side by side, the one in use is filled.
+   On small screens it sits next to the menu button, so it is reachable without opening the menu. */
+.language-switch {
+  display: inline-flex;
+  margin-inline: auto 0.75rem;
+  border: var(--border-mid) solid var(--color-ink);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.language-switch__option {
+  min-width: var(--touch-target);
+  min-height: calc(var(--touch-target) - var(--border-mid) * 2);
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius-md) - var(--border-mid));
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.language-switch__option[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: var(--border-mid) solid var(--color-ink);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+}
+
+.menu-toggle:focus {
+  box-shadow: none;
+}
+
+.menu-toggle[aria-expanded="true"] {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+/* The button shows the "menu" icon when closed and the "close" icon when open */
+.menu-toggle[aria-expanded="false"] .menu-toggle__icon--close,
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon--open {
+  display: none;
+}
+
+/* Small screens: the open menu is a column of large buttons and can scroll if the screen is short */
+.site-nav__menu {
+  max-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+}
+
+.site-nav__list {
+  --bs-nav-link-padding-x: 1rem;
+  --bs-nav-link-padding-y: 0;
+  --bs-nav-link-color: var(--color-ink);
+  --bs-nav-link-hover-color: var(--color-ink);
+  gap: 0.5rem;
+  padding-block: 0.75rem 0.5rem;
+}
+
+.nav-step {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  border: var(--border-mid) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 var(--border-thick) 0 var(--color-control-border);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), background-color var(--duration-base) ease, border-color var(--duration-base) ease;
+}
+
+.nav-step:focus-visible {
+  box-shadow: 0 var(--border-thick) 0 var(--color-control-border);
+}
+
+.nav-step:active {
+  transform: translateY(var(--border-thick));
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+.nav-step__number {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-brand);
+  font-size: var(--fs-xs);
+  font-weight: 900;
+}
+
+/* The section that is on screen now (set by main.js) */
+.nav-step[aria-current="true"] {
+  border-color: var(--color-ink);
+  background: var(--color-brand-soft);
+  box-shadow: 0 var(--border-thick) 0 var(--color-ink), inset 0 0 0 var(--border-thin) var(--color-ink);
+}
+
+/* The label is Hebrew by default. In another language main.js sets --current-step-label on the page root. */
+.nav-step[aria-current="true"]::after {
+  content: var(--current-step-label, "אתם כאן");
+  margin-inline-start: auto;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.duration-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-page);
+  color: var(--color-text-soft);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero {
+  padding-block: clamp(1.5rem, 0.5rem + 4vw, 4rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+/* Notice that the results will not be saved, styled like the yellow floor sign from the unit's story.
+   A Bootstrap alert in dark colors, with a strip of yellow and dark warning tape along its top. */
+.lms-notice {
+  --bs-alert-bg: var(--color-ink);
+  --bs-alert-color: var(--color-surface);
+  --bs-alert-border-color: var(--color-ink);
+  --bs-alert-border-radius: var(--radius-lg);
+  --bs-alert-padding-x: 1.25rem;
+  --bs-alert-padding-y: 1rem;
+  --bs-alert-margin-bottom: 1.5rem;
+  --tape-stripe: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  padding-top: calc(var(--bs-alert-padding-y) + var(--tape-stripe));
+  box-shadow: var(--shadow-float);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.lms-notice::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--tape-stripe);
+  background: repeating-linear-gradient(-45deg, var(--color-brand) 0 var(--tape-stripe), var(--color-ink) var(--tape-stripe) calc(var(--tape-stripe) * 2));
+}
+
+/* The sign leans a little, as if it was just put down */
+.lms-notice__sign {
+  flex: none;
+  width: 3rem;
+  height: auto;
+  transform: rotate(-6deg);
+}
+
+.lms-notice__title {
+  color: var(--color-brand);
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.hero__greeting {
+  margin-bottom: 0.75rem;
+  font-size: var(--fs-xl);
+  font-weight: 800;
+}
+
+.hero__title {
+  margin-top: 1.25rem;
+  font-size: var(--fs-h1);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.hero__lead {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  color: var(--color-text-muted);
+  font-size: var(--fs-xl);
+  line-height: 1.5;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.875rem;
+}
+
+.hero__actions .btn {
+  flex: 1 1 100%;
+}
+
+.hero__note {
+  color: var(--color-text-soft);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.hero__goals {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: var(--border-mid) solid var(--color-line);
+}
+
+.hero__goals-title {
+  color: var(--color-text-soft);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+}
+
+.goal-list {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0.75rem 0 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.goal-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero__figure {
+  position: relative;
+  margin: 0;
+  padding-bottom: 1.75rem;
+}
+
+.hero__photo {
+  border-radius: var(--radius-xl);
+}
+
+.case-badge {
+  position: absolute;
+  inset-inline-start: 1rem;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-float);
+  line-height: 1.25;
+}
+
+.case-badge__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: var(--radius-md);
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+
+.case-badge__label {
+  display: block;
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.case-badge__title {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 800;
+}
+
+.route {
+  padding-bottom: var(--section-space);
+}
+
+.route-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 1.125rem 1.25rem;
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color var(--duration-base) ease;
+}
+
+.route-card__number {
+  display: block;
+  color: var(--color-accent);
+  font-size: var(--fs-2xl);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.route-card__icon {
+  position: absolute;
+  inset-inline-end: 1.125rem;
+  top: 1rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.route-card__title {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--fs-xl);
+  font-weight: 800;
+}
+
+.route-card__text {
+  display: block;
+  color: var(--color-text-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+/* ---------- 5. Content sections and cards ---------- */
+.unit-section {
+  padding-block: var(--section-space);
+}
+
+.unit-section--surface {
+  border-block: var(--border-thin) solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.unit-section__title {
+  margin-top: 0.875rem;
+  font-size: var(--fs-h2);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.unit-section__lead {
+  max-width: 44ch;
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+  font-size: var(--fs-xl);
+}
+
+/* Bootstrap cards, restyled through the card variables */
+.info-card,
+.focus-card,
+.step-item,
+.task-panel {
+  --bs-card-bg: var(--color-surface);
+  --bs-card-color: var(--color-text);
+  --bs-card-border-color: var(--color-line);
+  --bs-card-border-radius: var(--radius-lg);
+  --bs-card-inner-border-radius: var(--radius-lg);
+}
+
+.info-card {
+  --bs-card-bg: var(--color-page);
+  --bs-card-spacer-x: 1.5rem;
+  --bs-card-spacer-y: 1.5rem;
+}
+
+.info-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-brand);
+}
+
+.info-card__title {
+  margin-top: 0.875rem;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.info-card__text {
+  margin-top: 0.375rem;
+  color: var(--color-text-muted);
+}
+
+.focus-card {
+  --bs-card-border-width: var(--border-mid);
+  --bs-card-border-color: var(--color-ink);
+  --bs-card-spacer-x: clamp(1.125rem, 0.8rem + 1.5vw, 1.75rem);
+  --bs-card-spacer-y: clamp(1.125rem, 0.8rem + 1.5vw, 1.75rem);
+  box-shadow: var(--shadow-card);
+}
+
+.focus-card__eyebrow {
+  color: var(--color-text-soft);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+}
+
+.focus-card__eyebrow--accent {
+  color: var(--tone-correct-text);
+}
+
+.focus-card__title {
+  margin-top: 0.25rem;
+  font-size: var(--fs-2xl);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.focus-card__text {
+  max-width: 34ch;
+  margin-top: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: var(--fs-lg);
+}
+
+.method-diagram {
+  display: block;
+  width: 100%;
+  max-width: 32.5rem;
+  height: auto;
+  margin-inline: auto;
+  font-family: var(--font-main);
+}
+
+.step-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
+}
+
+.step-item {
+  flex-direction: row;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.step-item__number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-brand);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.step-item__title {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+}
+
+.step-item__text {
+  margin-top: 0.125rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 6. Corridor stage (interactive component) ---------- */
+.stage-section {
+  --focus-color: var(--color-surface);
+  padding-block: 1.75rem 2rem;
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.stage-section__head,
+.stage-section__titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.stage-section__head {
+  justify-content: space-between;
+}
+
+.stage-section__title {
+  font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.125rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.progress-pill {
+  padding: 0.375rem 1rem;
+  border: var(--border-mid) solid var(--color-control-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.stage-section__lead {
+  margin-top: 0.375rem;
+  color: var(--color-text-on-dark-muted);
+}
+
+/* Bootstrap pills. On small screens the three tabs share the row equally. */
+.stage-tabs {
+  --bs-nav-link-padding-x: 0.5rem;
+  --bs-nav-link-padding-y: 0.375rem;
+  --bs-nav-link-font-size: var(--fs-sm);
+  --bs-nav-link-font-weight: 700;
+  --bs-nav-link-color: var(--color-surface);
+  --bs-nav-link-hover-color: var(--color-surface);
+  --bs-nav-pills-border-radius: var(--radius-md);
+  --bs-nav-pills-link-active-color: var(--color-ink);
+  --bs-nav-pills-link-active-bg: var(--color-brand);
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.stage-tabs .nav-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.stage-tabs .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3rem;
+  border: var(--border-mid) solid var(--color-control-border);
+  line-height: 1.25;
+  transition: background-color var(--duration-base) ease, border-color var(--duration-base) ease, transform var(--duration-fast) ease;
+}
+
+.stage-tabs .nav-link:focus-visible {
+  box-shadow: none;
+}
+
+.stage-tabs .nav-link.active {
+  border-color: var(--color-brand);
+  font-weight: 800;
+}
+
+.stage-tabs .nav-link:active,
+.view-switch__option:active {
+  transform: scale(0.98);
+}
+
+.stage-tabs__done {
+  display: inline-flex;
+}
+
+/* The picture area keeps a 16:9 shape on every screen, so the hotspot positions stay correct */
+.stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  background: var(--color-ink-soft);
+}
+
+/* All views are stacked. Only the active one is visible, with a short cross-fade. */
+.stage__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-slow) ease, visibility 0s linear var(--duration-slow);
+}
+
+.stage__image.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Hotspot: a numbered circle with a short stem. "left" and "top" give the point the stem touches. */
+.hotspot {
+  --hotspot-size: 2.75rem;
+  --hotspot-stem: 1.25rem;
+  --hotspot-gap: 0.375rem;
+  position: absolute;
+  width: var(--hotspot-size);
+  height: var(--hotspot-size);
+  padding: 0;
+  border: var(--border-thick) solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 0.375rem rgba(var(--brand-rgb), 0.45), 0 0.375rem 1rem rgba(var(--ink-rgb), 0.35);
+  color: var(--color-ink);
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  line-height: 1;
+  transform: translate(-50%, calc(-100% - var(--hotspot-stem) - var(--hotspot-gap)));
+  transition: background-color var(--duration-base) ease;
+}
+
+.hotspot::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + var(--border-thick) + var(--hotspot-gap));
+  left: 50%;
+  width: var(--border-thick);
+  height: var(--hotspot-stem);
+  margin-left: calc(var(--border-thick) / -2);
+  border-radius: var(--border-thin);
+  background: var(--color-ink);
+}
+
+/* The circles sit on the wall above each hazard, so they do not cover the people or the equipment */
+.hotspot--door {
+  top: 59.6%;
+  left: 37%;
+}
+
+.hotspot--cart {
+  top: 51.5%;
+  left: 77.5%;
+}
+
+.hotspot:focus-visible {
+  outline-color: var(--color-ink);
+  box-shadow: 0 0 0 0.5625rem var(--color-surface);
+}
+
+.stage-controls {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+}
+
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+}
+
+.view-switch__label {
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.view-switch__group {
+  flex: 1 1 auto;
+}
+
+/* Bootstrap radio buttons that look like a two-part switch */
+.view-switch__option {
+  --bs-btn-padding-x: 0.75rem;
+  --bs-btn-padding-y: 0;
+  --bs-btn-font-size: var(--fs-sm);
+  --bs-btn-font-weight: 700;
+  --bs-btn-color: var(--color-surface);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--color-brand);
+  --bs-btn-border-width: var(--border-mid);
+  --bs-btn-border-radius: var(--radius-md);
+  --bs-btn-hover-color: var(--color-surface);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--color-brand);
+  --bs-btn-active-color: var(--color-ink);
+  --bs-btn-active-bg: var(--color-brand);
+  --bs-btn-active-border-color: var(--color-brand);
+  --bs-btn-focus-box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  line-height: 1.25;
+}
+
+.btn-check:checked + .view-switch__option {
+  font-weight: 800;
+}
+
+.view-switch__group > .btn-check:not(:first-child) + .view-switch__option {
+  margin-inline-start: calc(var(--border-mid) * -1);
+}
+
+.stage__caption {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.task-panel {
+  --focus-color: var(--color-accent);
+  --bs-card-border-width: 0;
+  --bs-card-spacer-x: 1.25rem;
+  --bs-card-spacer-y: 1.25rem;
+}
+
+.task-panel__eyebrow {
+  color: var(--color-text-soft);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+}
+
+.task-panel__title {
+  margin-top: 0.125rem;
+  font-size: 1.375rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.task-panel__text {
+  margin: 0.375rem 0 0.75rem;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.task-panel__next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+}
+
+.number-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: var(--border-mid) solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-brand);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.status-pill {
+  flex: none;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+}
+
+/* A solved hazard: the label takes the colors of a correct answer */
+.status-pill[data-tone] {
+  background: var(--tone-bg);
+  color: var(--tone-text);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.125rem;
+  margin: 0.5rem 0 0;
+  padding-top: 0.875rem;
+  border-top: var(--border-thin) solid var(--color-line);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.map-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.map-legend__swatch {
+  width: 1.375rem;
+  height: 0.875rem;
+  border-radius: var(--radius-pill);
+}
+
+.map-legend__swatch--wet {
+  border: var(--border-thin) solid var(--color-map-wet-edge);
+  background: var(--color-map-wet);
+}
+
+.map-legend__swatch--cable {
+  height: 0.3125rem;
+  background: var(--color-map-cable);
+}
+
+.map-legend__sign {
+  width: 1.125rem;
+  height: 1rem;
+}
+
+/* ---------- 7. Answer choices and feedback ---------- */
+
+/* A tone is set by main.js with data-tone. Choices and feedback boxes both read these three values. */
+[data-tone="correct"] {
+  --tone-color: var(--tone-correct);
+  --tone-bg: var(--tone-correct-bg);
+  --tone-text: var(--tone-correct-text);
+}
+
+[data-tone="partial"] {
+  --tone-color: var(--tone-partial);
+  --tone-bg: var(--tone-partial-bg);
+  --tone-text: var(--tone-partial-text);
+}
+
+[data-tone="wrong"] {
+  --tone-color: var(--tone-wrong);
+  --tone-bg: var(--tone-wrong-bg);
+  --tone-text: var(--tone-wrong-text);
+}
+
+[data-tone="missing"] {
+  --tone-color: var(--tone-missing);
+  --tone-bg: var(--tone-missing-bg);
+  --tone-text: var(--tone-missing-text);
+}
+
+/* One look for practice buttons and for the quiz rows (a label around a radio or checkbox) */
+.choice {
+  --choice-border: var(--color-control-border);
+  --choice-bg: var(--color-surface);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.25rem;
+  margin-bottom: 0.625rem;
+  padding: 0.75rem 1rem;
+  border: var(--border-mid) solid var(--choice-border);
+  border-radius: var(--radius-md);
+  background: var(--choice-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duration-base) ease, border-color var(--duration-base) ease, transform var(--duration-fast) ease;
+}
+
+.choice:active {
+  transform: scale(0.985);
+}
+
+.choice--row {
+  align-items: center;
+}
+
+.choice__label {
+  flex: 1;
+}
+
+.choice--compact {
+  min-height: 2.875rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5625rem 0.875rem;
+}
+
+/* Chosen, before it is judged: dark frame and bold text.
+   :where() keeps this rule weak, so a tone (below) can override the frame color. */
+.choice:where([aria-pressed="true"], :has(input:checked)) {
+  --choice-border: var(--color-ink);
+  box-shadow: inset 0 0 0 var(--border-thin) var(--choice-border);
+  font-weight: 700;
+}
+
+/* Judged: the choice takes the color of its result */
+.choice[data-tone] {
+  --choice-border: var(--tone-color);
+  --choice-bg: var(--tone-bg);
+}
+
+.choice .form-check-input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 0.0625rem;
+  border: var(--border-mid) solid var(--color-control-border);
+}
+
+.choice .form-check-input:checked {
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+}
+
+.choice .form-check-input:focus {
+  box-shadow: none;
+}
+
+/* Locked quiz rows (after the check) */
+.choice:has(input:disabled) {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.choice:has(input:disabled:not(:checked)) {
+  --choice-bg: var(--color-page);
+}
+
+.choice:has(input:checked:disabled) {
+  color: var(--color-text);
+}
+
+.choice .form-check-input:checked:disabled {
+  opacity: 1;
+}
+
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  margin-top: 0.375rem;
+  padding: 0.75rem 1rem;
+  border: var(--border-mid) solid var(--tone-color);
+  border-radius: var(--radius-md);
+  background: var(--tone-bg);
+  color: var(--tone-text);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  animation: feedback-in 200ms var(--ease-out) both;
+}
+
+.feedback__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--tone-color);
+}
+
+.feedback__title,
+.feedback__risk {
+  display: block;
+  font-weight: 800;
+}
+
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
+}
+
+/* ---------- 8. Assessment form ---------- */
+.case-card {
+  margin-top: 1.75rem;
+  padding: clamp(1rem, 0.7rem + 1.4vw, 1.5rem);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-page);
+}
+
+.case-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+.case-card__label {
+  color: var(--color-text-soft);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+}
+
+.case-card__text {
+  margin-top: 0.375rem;
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.quiz {
+  margin-top: 2rem;
+}
+
+.quiz .form-label {
+  margin-bottom: 0.375rem;
+  font-size: var(--fs-md);
+  font-weight: 800;
+}
+
+.form-label__hint,
+.form-label__locked {
+  color: var(--color-text-soft);
+  font-weight: 500;
+}
+
+/* The "(locked)" note replaces the hint after the answers were checked */
+.form-label__locked,
+.quiz.is-locked .form-label__hint {
+  display: none;
+}
+
+.quiz.is-locked .form-label__locked {
+  display: inline;
+}
+
+.quiz .form-control {
+  min-height: 3.25rem;
+  padding-inline: 1rem;
+  border: var(--border-mid) solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-md);
+}
+
+.quiz .form-control:focus {
+  border-color: var(--color-ink);
+  box-shadow: none;
+}
+
+/* The personal number is typed left to right, even when a Hebrew letter slips in.
+   On the right-to-left page it still starts at the right edge, like the other field. */
+.quiz .form-control[dir="ltr"] {
+  unicode-bidi: bidi-override;
+}
+
+[dir="rtl"] .quiz .form-control[dir="ltr"] {
+  text-align: right;
+}
+
+.quiz .form-control.is-invalid {
+  padding-inline: 1rem;
+  border-color: var(--tone-wrong);
+  background-color: var(--tone-wrong-bg);
+  background-image: none;
+}
+
+.quiz .form-control:disabled {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.field-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 1.5rem;
+  margin-top: 0.375rem;
+}
+
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--color-error);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.field-error .icon {
+  margin-top: 0.125rem;
+}
+
+.field-count {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--color-text-soft);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.quiz-question {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 0.7rem + 1.4vw, 1.5rem);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+.quiz-question__title {
+  margin-bottom: 0.25rem;
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.quiz-question__hint {
+  margin-bottom: 0.875rem;
+  color: var(--color-text-soft);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.quiz__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.quiz__actions .btn {
+  flex: 1 1 100%;
+}
+
+.quiz__summary {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.quiz__summary-title {
+  font-size: var(--fs-lg);
+  font-weight: 900;
+}
+
+.quiz__summary-title--error {
+  color: var(--color-error);
+  font-size: var(--fs-md);
+  font-weight: 800;
+}
+
+.quiz__summary-text {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.quiz__summary-text--strong {
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+/* Message about saving the result in the learning management system. Uses the same tone colors as the feedback. */
+.lms-status__message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.625rem;
+  padding: 0.5rem 0.875rem;
+  border-inline-start: var(--border-thick) solid var(--tone-color);
+  border-radius: var(--radius-md);
+  background: var(--tone-bg);
+  color: var(--tone-text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.missing-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.missing-list a {
+  --bs-link-color-rgb: var(--error-rgb);
+  display: inline-block;
+  padding-block: 0.625rem;
+}
+
+/* ---------- 9. Footer ---------- */
+.site-footer {
+  --focus-color: var(--color-surface);
+  --bs-link-color-rgb: var(--white-rgb);
+  --bs-link-hover-color-rgb: var(--white-rgb);
+  padding-block: 2.5rem;
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.site-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-footer__logo {
+  display: block;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.site-footer__logo img {
+  display: block;
+  width: auto;
+  height: 2.5rem;
+}
+
+.site-footer__tagline {
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+
+.site-footer__link {
+  display: inline-block;
+  min-width: var(--touch-target);
+  padding-block: 0.625rem;
+  text-align: center;
+}
+
+.site-footer__credits {
+  margin-top: 1.25rem;
+  padding-top: 1.125rem;
+  border-top: var(--border-thin) solid var(--color-text-soft);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+.site-footer__credits strong {
+  color: var(--color-brand);
+}
+
+/* ---------- 10. Wider screens ---------- */
+
+/* From 576px: buttons take their natural width, the logo gets its tagline */
+@media (min-width: 36em) {
+  .brand__tagline {
+    display: block;
+  }
+
+  .hero__actions .btn,
+  .quiz__actions .btn {
+    flex: 0 0 auto;
+  }
+
+  .case-badge {
+    inset-inline-start: 1.5rem;
+    padding: 0.875rem 1.125rem;
+  }
+
+  .case-badge__title {
+    font-size: var(--fs-md);
+  }
+
+  .lms-notice__sign {
+    width: 3.75rem;
+  }
+
+  .view-switch__group {
+    flex: 0 1 auto;
+  }
+}
+
+/* From 768px: tabs show their full names, hotspots grow */
+@media (min-width: 48em) {
+  .stage-tabs {
+    --bs-nav-link-padding-x: 1.125rem;
+  }
+
+  .stage-tabs .nav-item {
+    flex: 0 1 auto;
+  }
+
+  .hotspot {
+    --hotspot-size: 3.25rem;
+    --hotspot-stem: 1.875rem;
+    font-size: 1.375rem;
+  }
+}
+
+/* From 992px: the menu becomes a row in the navigation bar */
+@media (min-width: 62em) {
+  :root {
+    --header-height: 4.625rem;
+  }
+
+  /* Wide screens: the menu is open in the bar, and the language switch moves to the end of the bar */
+  .language-switch {
+    order: 1;
+    margin-inline: 1rem 0;
+  }
+
+  .brand__logo {
+    height: 3.125rem;
+  }
+
+  .site-nav__menu {
+    overflow: visible;
+  }
+
+  .site-nav__list {
+    margin-inline: auto;
+    padding-block: 0;
+  }
+
+  .nav-step {
+    min-height: 2.875rem;
+    font-size: var(--fs-sm);
+  }
+
+  .nav-step[aria-current="true"]::after {
+    content: none;
+  }
+
+  .duration-pill {
+    margin-bottom: 0;
+  }
+
+  .hero__goals {
+    margin-top: 2.25rem;
+  }
+}
+
+/* ---------- 11. Hover and reduced motion ---------- */
+
+/* Hover effects only where there is a real pointer, so they do not "stick" after a tap */
+@media (hover: hover) and (pointer: fine) {
+  .btn-brand {
+    --bs-btn-hover-bg: var(--color-brand-hover);
+  }
+
+  .btn-plain {
+    --bs-btn-hover-bg: var(--color-page);
+  }
+
+  .nav-step:hover,
+  .route-card:hover {
+    border-color: var(--color-ink);
+  }
+
+  .nav-step:hover {
+    background: var(--color-brand-soft);
+    box-shadow: 0 var(--border-thick) 0 var(--color-ink);
+  }
+
+  .choice:not([data-tone]):not(:has(input:disabled)):hover {
+    --choice-border: var(--color-ink);
+  }
+
+  .hotspot:hover {
+    background: var(--color-brand-hover);
+  }
+
+  .stage-tabs .nav-link:not(.active):hover {
+    border-color: var(--color-brand);
+  }
+
+  .view-switch__option {
+    --bs-btn-hover-bg: rgba(var(--brand-rgb), 0.16);
+  }
+
+  .site-footer {
+    --bs-link-hover-color-rgb: var(--brand-rgb);
+  }
+}
+
+/* People who asked their system for less motion get instant changes */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn-brand:active,
+  .btn-plain:active,
+  .nav-step:active,
+  .choice:active,
+  .stage-tabs .nav-link:active,
+  .view-switch__option:active {
+    transform: none;
+  }
+}

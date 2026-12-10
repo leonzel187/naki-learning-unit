@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">נקי - מנקים ושומרים על העוברים במקום</title>
+  <meta name="description" content="יחידת הדרכה של כ-10 דקות לצוות הניקיון של נקי: איך לזהות מפגעי החלקה ומעידה לעוברים באזור ניקיון, ואיך לצמצם את הסיכון לפני העבודה, במהלכה ואחריה." data-i18n-content="meta.description">
+  <meta name="keywords" content="נקי, הדרכת בטיחות, ניקיון משרדים, רצפה רטובה, מניעת החלקה, מניעת מעידה, שלט אזהרה" data-i18n-content="meta.keywords">
+  <meta name="author" content="קבוצה 31, HIT" data-i18n-content="meta.author">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#13232E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="נקי - שירותי ניקיון למשרדים" data-i18n-content="meta.siteName">
+  <meta property="og:title" content="מנקים ושומרים על העוברים במקום" data-i18n-content="hero.title">
+  <meta property="og:description" content="יחידת הדרכה של כ-10 דקות: מזהים מה מסכן את העוברים באזור ניקיון, ובוחרים איך לצמצם את הסיכון." data-i18n-content="meta.shareDescription">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Font: Heebo (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 from a local copy, so the unit also works without internet. Then the unit's own stylesheet.
+       The page starts in Hebrew with the right-to-left build. For a left-to-right language main.js loads
+       the regular build (css/bootstrap.min.css) in its place. -->
+  <link href="css/bootstrap.rtl.min.css" rel="stylesheet" id="bootstrapStyles">
+  <!-- "?v=2" is the version of the unit's own files (here and on translations.js and main.js below).
+       Moodle tells the browser to keep these files for 90 days, under the same address after every upload,
+       so a browser that saw an older version would keep running the old code. Raise the number by one
+       in all three places before every new upload, and the browser loads the new files. -->
+  <link href="css/style.css?v=2" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#intro" data-i18n="skipLink">דילוג לתוכן</a>
+
+  <!-- Icon sprite: each icon is drawn once here and reused with <use> -->
+  <svg class="d-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path stroke-width="2.4" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path stroke-width="2.4" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle stroke-width="2.4" cx="12" cy="12" r="9"/><path stroke-width="2.4" d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-forward" viewBox="0 0 24 24"><path stroke-width="3" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path stroke-width="3.2" d="M5 12.5l4.5 4.5 9.5-10"/></symbol>
+    <symbol id="icon-goal" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="currentColor" stroke="none"/><path stroke="#fff" stroke-width="2.8" d="M7.5 13.5l3.6 3.6 7.4-8"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><path stroke-width="2" d="M4 21V4.5A1.5 1.5 0 0 1 5.5 3h8A1.5 1.5 0 0 1 15 4.5V21M15 9h3.5A1.5 1.5 0 0 1 20 10.5V21M2 21h20M8 7h.01M11 7h.01M8 11h.01M11 11h.01M8 15h.01M11 15h.01M17.5 13h.01M17.5 17h.01M8.5 21v-2.5h2V21"/></symbol>
+    <symbol id="icon-clipboard" viewBox="0 0 24 24"><path stroke-width="2" d="M9 3.5h6a1 1 0 0 1 1 1V6H8V4.5a1 1 0 0 1 1-1ZM8 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H16M8.5 11l1.2 1.2 2.3-2.4M8.5 16l1.2 1.2 2.3-2.4M14.5 11.5h1.5M14.5 16.5h1.5"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12.5h5"/></symbol>
+    <symbol id="icon-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.6"/></symbol>
+    <symbol id="icon-door" viewBox="0 0 24 24"><path d="M6 21V4h10v17M3 21h18"/><circle cx="13" cy="12.5" r=".9" fill="currentColor"/></symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M12 4 21 20H3ZM12 10v4.5"/><circle cx="12" cy="17.2" r=".9" fill="currentColor"/></symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24"><path stroke-width="2.6" d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></symbol>
+    <symbol id="icon-error" viewBox="0 0 24 24"><circle stroke-width="2.6" cx="12" cy="12" r="9.5"/><path stroke-width="2.6" d="M12 7.5v5.5"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></symbol>
+    <symbol id="icon-tone-correct" viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="currentColor" stroke="none"/><path stroke="#fff" stroke-width="3" d="M8 14.5l4 4 8-8.5"/></symbol>
+    <symbol id="icon-tone-partial" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" fill="#fff" stroke-width="3"/><path d="M14 1.5a12.5 12.5 0 0 1 0 25Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-tone-wrong" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="currentColor" stroke="none"/><path stroke="#fff" stroke-width="3" d="M9 9l10 10M19 9 9 19"/></symbol>
+    <symbol id="icon-tone-missing" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" stroke-width="3" stroke-dasharray="5 4"/><path stroke-width="3" d="M14 8v7"/><circle cx="14" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <!-- ===== Header: logo, main navigation and the unit's intro ===== -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg fixed-top site-nav" id="mainNav" aria-label="ניווט ראשי" data-i18n-aria-label="nav.mainLabel">
+      <div class="container">
+        <a class="navbar-brand brand" href="#top" aria-label="נקי, שירותי ניקיון למשרדים. לראש העמוד" data-i18n-aria-label="brand.homeLabel">
+          <img class="brand__logo" src="images/logo-naki.png" alt="" width="444" height="320">
+          <span class="brand__tagline"><span data-i18n="brand.tagline1">שירותי ניקיון</span><br><span data-i18n="brand.tagline2">למשרדים</span></span>
+        </a>
+        <!-- Language switch. main.js adds one button for each language of the unit (the list is in translations.js). -->
+        <div class="language-switch" id="languageSwitch" role="group" aria-label="בחירת שפה" data-i18n-aria-label="language.switchLabel"></div>
+        <button class="navbar-toggler menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="תפריט" data-i18n-aria-label="nav.menuLabel">
+          <svg class="icon menu-toggle__icon menu-toggle__icon--open" aria-hidden="true"><use href="#icon-menu"/></svg>
+          <svg class="icon menu-toggle__icon menu-toggle__icon--close" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+        <div class="collapse navbar-collapse site-nav__menu" id="mainMenu">
+          <ul class="navbar-nav site-nav__list">
+            <li class="nav-item"><a class="nav-link nav-step" href="#before"><span class="nav-step__number">1</span><span data-i18n="step.before">לפני</span></a></li>
+            <li class="nav-item"><a class="nav-link nav-step" href="#during"><span class="nav-step__number">2</span><span data-i18n="step.during">במהלך</span></a></li>
+            <li class="nav-item"><a class="nav-link nav-step" href="#after"><span class="nav-step__number">3</span><span data-i18n="step.after">אחרי</span></a></li>
+            <li class="nav-item"><a class="nav-link nav-step" href="#check"><span class="nav-step__number">4</span><span data-i18n="step.check">בדיקת הבנה</span></a></li>
+          </ul>
+          <p class="duration-pill">
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-clock"/></svg>
+            <span data-i18n="nav.duration">כ-10 דקות</span>
+          </p>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero" id="top">
+      <div class="container">
+        <!-- Shown by main.js when the results will not be saved: outside the LMS, or in the LMS's review mode -->
+        <div class="alert lms-notice" id="lmsNotice" role="status" hidden>
+          <!-- The yellow floor sign from the unit's own story, drawn in SVG -->
+          <svg class="lms-notice__sign" viewBox="0 0 64 72" aria-hidden="true">
+            <path d="M21 5h22l13 62H8Z" fill="#FFC72C" stroke="#13232E" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="26" y="11" width="12" height="5" rx="2.5" fill="#13232E"/>
+            <path d="M32 24 45 47H19Z" fill="none" stroke="#13232E" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M32 31v8" stroke="#13232E" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="43" r="1.8" fill="#13232E"/>
+            <path d="M13 57h38" stroke="#13232E" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div data-lms-notice="standalone">
+            <p class="lms-notice__title" data-i18n="notice.standalone.title">לתשומת לב: אין חיבור למערכת הלמידה</p>
+            <p data-i18n="notice.standalone.text">אפשר ללמוד ולתרגל כרגיל, אבל מכיוון שהיחידה נפתחה מחוץ למערכת הלמידה, התשובות והציון לא יישמרו.</p>
+          </div>
+          <div data-lms-notice="review">
+            <p class="lms-notice__title" data-i18n="notice.review.title">זהירות, מצב צפייה!</p>
+            <p data-i18n="notice.review.text">התשובות והציון לא יישמרו. לניסיון חדש נכנסים מחדש מעמוד הקורס.</p>
+          </div>
+        </div>
+        <div class="row align-items-center gy-5 gx-lg-5">
+          <div class="col-lg-6 order-2 order-lg-1" id="intro" tabindex="-1">
+            <!-- A general greeting. Inside the LMS, main.js replaces it with a greeting by first name, for example "שלום דנה!" -->
+            <p class="hero__greeting" id="greeting" data-i18n="greeting.general">שלום, טוב שהגעת!</p>
+            <p class="section-chip" data-i18n="hero.chip">יחידת הדרכה לעובדות ולעובדים חדשים</p>
+            <h1 class="hero__title" data-i18n="hero.title">מנקים ושומרים על העוברים במקום</h1>
+            <p class="hero__lead" data-i18n="hero.lead">בזמן הניקיון אנשים ממשיכים ללכת. כאן לומדים לזהות מה מסכן אותם, ולבחור איך לצמצם את הסיכון.</p>
+            <div class="hero__actions">
+              <a class="btn btn-brand" href="#before">
+                <span data-i18n="hero.start">מתחילים</span>
+                <svg class="icon icon--directional" aria-hidden="true"><use href="#icon-forward"/></svg>
+              </a>
+              <span class="hero__note" data-i18n="hero.note">3 שלבים ובדיקת הבנה בסוף</span>
+            </div>
+            <div class="hero__goals">
+              <h2 class="hero__goals-title" data-i18n="hero.goalsTitle">בסוף היחידה נדע</h2>
+              <ul class="goal-list list-unstyled">
+                <li><svg class="icon icon--goal" aria-hidden="true"><use href="#icon-goal"/></svg><span data-i18n="hero.goal1">לזהות מפגע לעוברים במקום</span></li>
+                <li><svg class="icon icon--goal" aria-hidden="true"><use href="#icon-goal"/></svg><span data-i18n="hero.goal2">לבחור דרך לצמצם את החשיפה אליו</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <figure class="hero__figure">
+              <img class="photo hero__photo" src="images/hero.jpg" width="1600" height="978" fetchpriority="high" alt="שטיפת מסדרון במשרד. בקדמת התמונה שלט אזהרה צהוב על רצפה רטובה, ושני אנשים עוברים בצד היבש." data-i18n-alt="hero.photoAlt">
+              <figcaption class="case-badge">
+                <span class="case-badge__icon"><svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg></span>
+                <span>
+                  <span class="case-badge__label" data-i18n="hero.caseLabel">המקרה שלנו</span>
+                  <span class="case-badge__title" data-i18n="hero.caseTitle">ניקוי מסדרון במשרדי לקוח</span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="route" aria-label="מסלול היחידה" data-i18n-aria-label="route.label">
+      <div class="container">
+        <ol class="row row-cols-2 row-cols-lg-4 g-3 list-unstyled mb-0">
+          <li class="col">
+            <a class="route-card" href="#before">
+              <span class="route-card__number">01</span>
+              <span class="route-card__title" data-i18n="step.before">לפני</span>
+              <span class="route-card__text" data-i18n="before.title">מתאמים ונערכים</span>
+            </a>
+          </li>
+          <li class="col">
+            <a class="route-card" href="#during">
+              <span class="route-card__number">02</span>
+              <span class="route-card__title" data-i18n="step.during">במהלך</span>
+              <span class="route-card__text" data-i18n="route.during.text">מסמנים, מפרידים, משאירים מעבר</span>
+            </a>
+          </li>
+          <li class="col">
+            <a class="route-card" href="#after">
+              <span class="route-card__number">03</span>
+              <span class="route-card__title" data-i18n="step.after">אחרי</span>
+              <span class="route-card__text" data-i18n="route.after.text">בודקים שהשטח בטוח</span>
+            </a>
+          </li>
+          <li class="col">
+            <a class="route-card" href="#check">
+              <span class="route-card__number">04</span>
+              <svg class="icon route-card__icon" aria-hidden="true"><use href="#icon-clipboard"/></svg>
+              <span class="route-card__title" data-i18n="step.check">בדיקת הבנה</span>
+              <span class="route-card__text" data-i18n="route.check.text">מקרה נוסף ושלוש שאלות</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Content block 1: before the work ===== -->
+    <section class="unit-section unit-section--surface" id="before" aria-labelledby="beforeTitle">
+      <div class="container">
+        <div class="row align-items-center gy-4 gx-lg-5">
+          <div class="col-lg-7">
+            <p class="section-chip" data-i18n="before.chip">01 · לפני</p>
+            <h2 class="unit-section__title" id="beforeTitle" data-i18n="before.title">מתאמים ונערכים</h2>
+            <p class="unit-section__lead" data-i18n="before.lead">ניקיון בטוח מתחיל לפני שהמגב נוגע ברצפה. ארבעה דברים שעושים עוד לפני שמתחילים לשטוף.</p>
+          </div>
+          <div class="col-lg-5 order-lg-first">
+            <img class="photo" src="images/before.jpg" width="1400" height="856" loading="lazy" alt="תיאום עם האחראים במשרד לפני תחילת העבודה. בצד עגלת ניקיון, שני שלטי אזהרה ומחסום, מוכנים להצבה." data-i18n-alt="before.photoAlt">
+          </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mt-3">
+          <div class="col">
+            <article class="card info-card h-100">
+              <div class="card-body">
+                <span class="info-card__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#icon-chat"/></svg></span>
+                <h3 class="info-card__title" data-i18n="before.card1.title">מתאמים עם האחראים באתר</h3>
+                <p class="info-card__text" data-i18n="before.card1.text">שואלים מתי יש תנועה במסדרון ומתי ישיבות מסתיימות, ובוחרים זמן שקט יותר.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card info-card h-100">
+              <div class="card-body">
+                <span class="info-card__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#icon-route"/></svg></span>
+                <h3 class="info-card__title" data-i18n="before.card2.title">מתכננים מעבר חלופי</h3>
+                <p class="info-card__text" data-i18n="before.card2.text">מחליטים מראש מאיפה אנשים יעברו בזמן הניקיון, ומוודאים שהדרך הזאת פנויה.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card info-card h-100">
+              <div class="card-body">
+                <span class="info-card__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#icon-door"/></svg></span>
+                <h3 class="info-card__title" data-i18n="before.card3.title">בודקים מאיפה אנשים מגיעים</h3>
+                <p class="info-card__text" data-i18n="before.card3.text">לא רק מקצות המסדרון. גם מכל חדר שהדלת שלו נפתחת אל האזור שמנקים. מול כל דלת כזאת שמים שלט.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card info-card h-100">
+              <div class="card-body">
+                <span class="info-card__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#icon-warning"/></svg></span>
+                <h3 class="info-card__title" data-i18n="before.card4.title">מכינים סימון והפרדה</h3>
+                <p class="info-card__text" data-i18n="before.card4.text">שלטים ומחסומים לכל כניסה לאזור, עוד לפני שמתחילים לשטוף.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <article class="card focus-card mt-3">
+          <div class="card-body">
+            <div class="row align-items-center gy-4 gx-lg-5">
+              <div class="col-lg-5">
+                <p class="focus-card__eyebrow focus-card__eyebrow--accent" data-i18n="method.eyebrow">שיטת העבודה</p>
+                <h3 class="focus-card__title" data-i18n="method.title">מנקים בחצאים</h3>
+                <p class="focus-card__text" data-i18n="method.text">חצי רוחב בכל פעם. כך תמיד נשאר נתיב יבש לעוברים במקום, גם באמצע העבודה.</p>
+              </div>
+              <div class="col-lg-7">
+                <svg class="method-diagram" viewBox="0 0 400 236" role="img" aria-label="תרשים: קודם מנקים חצי אחד של המסדרון והחצי השני נשאר נתיב יבש, ואחר כך מחליפים" data-i18n-aria-label="method.diagramLabel">
+                  <rect x="8" y="8" width="384" height="88" rx="10" fill="#F8FAFB" stroke="#13232E" stroke-width="3"/>
+                  <path d="M18 10H382A8 8 0 0 1 390 18V52H10V18A8 8 0 0 1 18 10Z" fill="#BEE3F5"/>
+                  <path d="M60 30q16-7 34 0M290 28q16-7 34 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <text x="200" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="#0B3F55" data-i18n="label.wetFloor">רצפה רטובה</text>
+                  <path d="M10 52H390" stroke="#13232E" stroke-width="2" stroke-dasharray="7 6"/>
+                  <text x="200" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="#0B3F55" data-i18n="method.dryLane">נתיב יבש</text>
+                  <path d="M66 86H326" stroke="#0E5A78" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M66 79 52 86 66 93Z" fill="#0E5A78"/>
+                  <text x="200" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#3C4A54" data-i18n="method.swap">כשהחצי הראשון יבש, מחליפים</text>
+                  <rect x="8" y="140" width="384" height="88" rx="10" fill="#F8FAFB" stroke="#13232E" stroke-width="3"/>
+                  <path d="M10 184H390V218A8 8 0 0 1 382 226H18A8 8 0 0 1 10 218Z" fill="#BEE3F5"/>
+                  <path d="M60 204q16-7 34 0M290 202q16-7 34 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <text x="200" y="211" text-anchor="middle" font-size="16" font-weight="800" fill="#0B3F55" data-i18n="label.wetFloor">רצפה רטובה</text>
+                  <path d="M10 184H390" stroke="#13232E" stroke-width="2" stroke-dasharray="7 6"/>
+                  <text x="200" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#0B3F55" data-i18n="method.dryLane">נתיב יבש</text>
+                  <path d="M66 174H326" stroke="#0E5A78" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M66 167 52 174 66 181Z" fill="#0E5A78"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Content block 2 and the interactive component: the corridor stage ===== -->
+    <section class="unit-section stage-section" id="during" aria-labelledby="duringTitle">
+      <div class="container">
+        <div class="stage-section__head">
+          <div class="stage-section__titles">
+            <p class="section-chip section-chip--brand" data-i18n="during.chip">02 · במהלך</p>
+            <h2 class="stage-section__title" id="duringTitle" data-i18n="during.title">מי עוד עוברים כאן?</h2>
+          </div>
+          <p class="progress-pill" role="status" aria-atomic="true"><span data-i18n="during.progressBefore">טופלו </span><span id="solvedCount">0</span><span data-i18n="during.progressAfter"> מתוך 2 מפגעים</span></p>
+        </div>
+        <p class="stage-section__lead" id="stageLead" data-i18n="during.lead">בוחרים מפגע, רואים אותו בעיניים של העוברים במקום, ומחליטים מה לעשות.</p>
+
+        <!-- Tabs (Bootstrap pills): the same choice as the yellow circles on the picture, reachable by keyboard -->
+        <ul class="nav nav-pills stage-tabs" id="stageTabs" role="tablist" aria-label="בחירת מצב" data-i18n-aria-label="stage.tabsLabel">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-overview" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#pane-overview" aria-controls="pane-overview" aria-selected="true" data-stage="overview" data-i18n="stage.tab.overview">המסדרון כולו</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-door" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#pane-door" aria-controls="pane-door" aria-selected="false" data-stage="door">
+              <span><span data-i18n="hazard.door.short">מפגע 1</span><span class="d-none d-md-inline" data-i18n="hazard.door.tabDetail">: רצפה רטובה מול הדלת</span></span>
+              <span class="stage-tabs__done" data-done-for="door" hidden><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"/></svg><span class="visually-hidden" data-i18n="hazard.doneLabel">(טופל)</span></span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-cart" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#pane-cart" aria-controls="pane-cart" aria-selected="false" data-stage="cart">
+              <span><span data-i18n="hazard.cart.short">מפגע 2</span><span class="d-none d-md-inline" data-i18n="hazard.cart.tabDetail">: עגלה וכבל במעבר</span></span>
+              <span class="stage-tabs__done" data-done-for="cart" hidden><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"/></svg><span class="visually-hidden" data-i18n="hazard.doneLabel">(טופל)</span></span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="row g-3 g-lg-4 mt-0">
+          <div class="col-lg-7">
+            <div class="stage">
+              <img class="stage__image is-active" data-stage-image="overview" src="images/corridor.jpg" width="2400" height="1018" alt="המסדרון במבט מלמעלה. אדם יוצא מדלת חדר הישיבות ישר אל מקטע רצפה רטוב, ושלט אחד עומד בקצה הרחוק של המקטע. בהמשך המסדרון עגלת ניקיון, מכונת ניקוי וכבל שחוצה את המעבר." data-i18n-alt="stage.alt.overview">
+              <img class="stage__image" data-stage-image="pov-corridor" src="images/pov-corridor.jpg" width="1400" height="1045" alt="המסדרון מנקודת המבט של ההולכים בו: שלט האזהרה הצהוב נראה בבירור לפני הרצפה הרטובה." data-i18n-alt="stage.alt.pov-corridor">
+              <img class="stage__image" data-stage-image="pov-door" src="images/pov-door.jpg" width="1400" height="1045" alt="המסדרון מנקודת המבט של היוצאים מחדר הישיבות: רצפה רטובה ממש מעבר לסף הדלת, ושום שלט לא נראה." data-i18n-alt="stage.alt.pov-door">
+              <img class="stage__image" data-stage-image="door-solved" src="images/door-solved.jpg" width="1600" height="893" alt="אחרי הטיפול, מהדלת של חדר הישיבות: שלט אזהרה ומחסום עומדים ממש מול הדלת, לפני הרצפה הרטובה." data-i18n-alt="stage.alt.door-solved">
+              <img class="stage__image" data-stage-image="cart-blocked" src="images/cart-blocked.jpg" width="1600" height="893" alt="המסדרון מנקודת המבט של המגיעים אל הציוד: עגלת ניקיון עומדת באמצע המסדרון, כבל כתום חוצה את כל רוחב הרצפה, ולידם רצפה רטובה." data-i18n-alt="stage.alt.cart-blocked">
+              <img class="stage__image" data-stage-image="cart-solved" src="images/cart-solved.jpg" width="1600" height="893" alt="אחרי הטיפול: העגלה והמכונה צמודות לקיר, הכבל עובר לאורך הקיר, ורוב רוחב המסדרון פנוי ויבש." data-i18n-alt="stage.alt.cart-solved">
+              <div id="stageHotspots">
+                <button type="button" class="hotspot hotspot--door" data-open-hazard="door" aria-label="מפגע 1: רצפה רטובה מול דלת חדר הישיבות" data-i18n-aria-label="hazard.door.hotspotLabel">1</button>
+                <button type="button" class="hotspot hotspot--cart" data-open-hazard="cart" aria-label="מפגע 2: עגלה וכבל חוסמים את המעבר" data-i18n-aria-label="hazard.cart.hotspotLabel">2</button>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="view-switch" id="viewSwitch" role="radiogroup" aria-labelledby="viewSwitchLabel" hidden>
+                <span class="view-switch__label" id="viewSwitchLabel" data-i18n="view.label">רואים כמו:</span>
+                <div class="btn-group view-switch__group">
+                  <input type="radio" class="btn-check" name="stageView" id="viewCorridor" value="corridor" checked>
+                  <label class="btn view-switch__option" for="viewCorridor"><span class="d-none d-sm-inline" data-i18n="view.prefix">מי ש</span><span data-i18n="view.corridor">הולכים במסדרון</span></label>
+                  <input type="radio" class="btn-check" name="stageView" id="viewDoor" value="door">
+                  <label class="btn view-switch__option" for="viewDoor"><span class="d-none d-sm-inline" data-i18n="view.prefix">מי ש</span><span data-i18n="view.door">יוצאים מחדר הישיבות</span></label>
+                </div>
+              </div>
+              <p class="stage__caption" id="stageCaption" aria-live="polite">המסדרון באמצע ניקיון. שני מקומות בו מסכנים את העוברים במקום.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card task-panel">
+              <div class="card-body tab-content">
+
+                <div class="tab-pane fade show active" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview">
+                  <p class="task-panel__eyebrow" data-i18n="task.eyebrow">המשימה</p>
+                  <h3 class="task-panel__title" data-i18n="task.title">בחירת מפגע</h3>
+                  <p class="task-panel__text" data-i18n="task.text">יש ללחוץ על עיגול צהוב בתמונה, או לבחור מהרשימה.</p>
+                  <ul class="list-unstyled mb-0">
+                    <li>
+                      <button type="button" class="choice choice--row" data-open-hazard="door">
+                        <span class="number-badge">1</span>
+                        <span class="choice__label" data-i18n="hazard.door.title">רצפה רטובה מול דלת חדר הישיבות</span>
+                        <span class="status-pill" data-status-for="door">עוד לא טופל</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="choice choice--row" data-open-hazard="cart">
+                        <span class="number-badge">2</span>
+                        <span class="choice__label" data-i18n="hazard.cart.title">עגלה וכבל חוסמים את המעבר</span>
+                        <span class="status-pill" data-status-for="cart">עוד לא טופל</span>
+                      </button>
+                    </li>
+                  </ul>
+                  <ul class="map-legend list-unstyled" aria-label="מקרא התמונה" data-i18n-aria-label="legend.label">
+                    <li><span class="map-legend__swatch map-legend__swatch--wet"></span><span data-i18n="label.wetFloor">רצפה רטובה</span></li>
+                    <li><svg class="map-legend__sign" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 1.5 16.5 14.5H1.5Z" fill="#FFC72C" stroke="#13232E" stroke-width="1.2" stroke-linejoin="round"/></svg><span data-i18n="legend.sign">שלט אזהרה</span></li>
+                    <li><span class="map-legend__swatch map-legend__swatch--cable"></span><span data-i18n="legend.cable">כבל</span></li>
+                  </ul>
+                  <a class="btn btn-brand btn-compact mt-3" href="#after" data-next-section hidden>
+                    <span data-i18n="next.afterSection">ממשיכים לשלב "אחרי"</span>
+                    <svg class="icon icon--sm icon--directional" aria-hidden="true"><use href="#icon-forward"/></svg>
+                  </a>
+                </div>
+
+                <div class="tab-pane fade" id="pane-door" role="tabpanel" aria-labelledby="tab-door" data-practice="door">
+                  <p class="task-panel__eyebrow" data-i18n="practice.door.eyebrow">מפגע 1 מתוך 2</p>
+                  <h3 class="task-panel__title" tabindex="-1" data-i18n="hazard.door.title">רצפה רטובה מול דלת חדר הישיבות</h3>
+                  <p class="task-panel__text" id="doorQuestion" data-i18n="practice.door.question">הישיבה עומדת להסתיים. מה עושים?</p>
+                  <div role="group" aria-labelledby="doorQuestion">
+                    <button type="button" class="choice choice--compact" data-option="a" aria-pressed="false" data-i18n="practice.door.option.a">מציבים שלט ומחסום ממש מול הדלת, ומשאירים ליוצאים נתיב יבש</button>
+                    <button type="button" class="choice choice--compact" data-option="b" aria-pressed="false" data-i18n="practice.door.option.b">מסתפקים בשלט שכבר עומד בקצה המסדרון</button>
+                    <button type="button" class="choice choice--compact" data-option="c" aria-pressed="false" data-i18n="practice.door.option.c">עומדים ליד הדלת ומזהירים את היוצאים בקול</button>
+                  </div>
+                  <div class="feedback-slot" role="status"></div>
+                  <div class="task-panel__next">
+                    <button type="button" class="btn btn-plain btn-compact" data-open-hazard="cart" data-next-hazard hidden>
+                      <span data-i18n="practice.door.next">למפגע 2</span>
+                      <svg class="icon icon--sm icon--directional" aria-hidden="true"><use href="#icon-forward"/></svg>
+                    </button>
+                    <a class="btn btn-brand btn-compact" href="#after" data-next-section hidden>
+                      <span data-i18n="next.afterSection">ממשיכים לשלב "אחרי"</span>
+                      <svg class="icon icon--sm icon--directional" aria-hidden="true"><use href="#icon-forward"/></svg>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="pane-cart" role="tabpanel" aria-labelledby="tab-cart" data-practice="cart">
+                  <p class="task-panel__eyebrow" data-i18n="practice.cart.eyebrow">מפגע 2 מתוך 2</p>
+                  <h3 class="task-panel__title" tabindex="-1" data-i18n="hazard.cart.title">עגלה וכבל חוסמים את המעבר</h3>
+                  <p class="task-panel__text" id="cartQuestion" data-i18n="practice.cart.question">זה הצד שבו אנשים אמורים לעבור בזמן הניקיון. מה עושים?</p>
+                  <div role="group" aria-labelledby="cartQuestion">
+                    <button type="button" class="choice choice--compact" data-option="a" aria-pressed="false" data-i18n="practice.cart.option.a">מזיזים רק את העגלה הצידה</button>
+                    <button type="button" class="choice choice--compact" data-option="b" aria-pressed="false" data-i18n="practice.cart.option.b">מצמידים את העגלה לקיר, מעבירים את הכבל לאורך הקיר ומשאירים מעבר פנוי</button>
+                    <button type="button" class="choice choice--compact" data-option="c" aria-pressed="false" data-i18n="practice.cart.option.c">משאירים כך. אפשר לעקוף</button>
+                  </div>
+                  <div class="feedback-slot" role="status"></div>
+                  <div class="task-panel__next">
+                    <button type="button" class="btn btn-plain btn-compact" data-open-hazard="door" data-next-hazard hidden>
+                      <span data-i18n="practice.cart.next">למפגע 1</span>
+                      <svg class="icon icon--sm icon--directional" aria-hidden="true"><use href="#icon-forward"/></svg>
+                    </button>
+                    <a class="btn btn-brand btn-compact" href="#after" data-next-section hidden>
+                      <span data-i18n="next.afterSection">ממשיכים לשלב "אחרי"</span>
+                      <svg class="icon icon--sm icon--directional" aria-hidden="true"><use href="#icon-forward"/></svg>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Content block 3: after the work ===== -->
+    <section class="unit-section" id="after" aria-labelledby="afterTitle">
+      <div class="container">
+        <div class="row align-items-center gy-4 gx-lg-5">
+          <div class="col-lg-7">
+            <p class="section-chip" data-i18n="after.chip">03 · אחרי</p>
+            <h2 class="unit-section__title" id="afterTitle" data-i18n="after.title">השלט יורד אחרון</h2>
+            <p class="unit-section__lead" data-i18n="after.lead">לפני שמחזירים את האזור לשימוש רגיל, בודקים שהשטח בטוח ושלא נשארו בו מכשולים.</p>
+            <ol class="step-list list-unstyled">
+              <li class="card step-item">
+                <span class="step-item__number">1</span>
+                <div>
+                  <h3 class="step-item__title" data-i18n="after.step1.title">בודקים שהרצפה יבשה</h3>
+                  <p class="step-item__text" data-i18n="after.step1.text">בכל המקטע. גם בפינות וגם מול הדלתות.</p>
+                </div>
+              </li>
+              <li class="card step-item">
+                <span class="step-item__number">2</span>
+                <div>
+                  <h3 class="step-item__title" data-i18n="after.step2.title">מפנים ציוד וכבלים</h3>
+                  <p class="step-item__text" data-i18n="after.step2.text">עגלה, מכונה וכבל יוצאים מהמעבר לפני שהסימון יורד.</p>
+                </div>
+              </li>
+              <li class="card step-item">
+                <span class="step-item__number">3</span>
+                <div>
+                  <h3 class="step-item__title" data-i18n="after.step3.title">מורידים סימון והפרדה</h3>
+                  <p class="step-item__text" data-i18n="after.step3.text">רק עכשיו. השלט הוא הדבר האחרון שעוזב את המסדרון.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="col-lg-5">
+            <img class="photo" src="images/after.jpg" width="1400" height="1045" loading="lazy" alt="בדיקה ביד שהרצפה יבשה. שלט האזהרה עדיין עומד במקום, והעגלה צמודה לקיר." data-i18n-alt="after.photoAlt">
+          </div>
+        </div>
+
+        <article class="card focus-card mt-4" data-practice="after">
+          <div class="card-body">
+            <div class="row gy-3 gx-lg-5">
+              <div class="col-lg-4">
+                <p class="focus-card__eyebrow" data-i18n="practice.after.eyebrow">מה עושים?</p>
+                <h3 class="focus-card__title" id="afterQuestion" data-i18n="practice.after.title">השטיפה הסתיימה. הרצפה עדיין לחה.</h3>
+                <p class="focus-card__text" data-i18n="practice.after.text">יש עוד קומה לנקות, והזמן לוחץ.</p>
+              </div>
+              <div class="col-lg-8">
+                <div role="group" aria-labelledby="afterQuestion">
+                  <button type="button" class="choice" data-option="a" aria-pressed="false" data-i18n="practice.after.option.a">מורידים את השלטים ועוברים לקומה הבאה</button>
+                  <button type="button" class="choice" data-option="b" aria-pressed="false" data-i18n="practice.after.option.b">מייבשים רק את מרכז המסדרון ומורידים את השלטים</button>
+                  <button type="button" class="choice" data-option="c" aria-pressed="false" data-i18n="practice.after.option.c">משאירים את הסימון, מפנים ציוד, וחוזרים לבדוק כשהרצפה יבשה</button>
+                </div>
+                <div class="feedback-slot" role="status"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Assessment form ===== -->
+    <section class="unit-section unit-section--surface" id="check" aria-labelledby="checkTitle">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-xl-10">
+            <p class="section-chip" data-i18n="check.chip">04 · בדיקת הבנה</p>
+            <h2 class="unit-section__title" id="checkTitle" data-i18n="check.title">מקרה נוסף: פינת הקפה</h2>
+
+            <div class="case-card">
+              <div class="row align-items-center gy-3 gx-md-4">
+                <div class="col-md-4">
+                  <img class="case-card__image" src="images/coffee.jpg" width="1400" height="1250" loading="lazy" alt="פינת קפה במבט מלמעלה. ליד הכיור שלולית קטנה, וכבל כתום מתוח לרוחב הכניסה. שני אנשים עם כוסות מתקרבים לכניסה." data-i18n-alt="case.imageAlt">
+                </div>
+                <div class="col-md-8">
+                  <h3 class="case-card__label" data-i18n="case.label">המצב</h3>
+                  <p class="case-card__text" data-i18n="case.text">רצפת פינת הקפה נשטפה. ליד הכיור נשארה שלולית קטנה, וכבל השואב מתוח לרוחב הכניסה. בעוד כמה דקות צוות המשרד יוצא להפסקה.</p>
+                </div>
+              </div>
+            </div>
+
+            <noscript>
+              <p class="feedback" data-tone="missing">כדי לענות על השאלות ולקבל משוב צריך להפעיל JavaScript בדפדפן.</p>
+            </noscript>
+
+            <form class="quiz" id="quizForm" novalidate>
+              <div class="row g-3 g-md-4">
+                <div class="col-md-6">
+                  <label class="form-label" for="fullName">
+                    <span class="form-label__text" data-i18n="form.fullName.label">שם מלא</span>
+                    <span class="form-label__hint" data-i18n="form.fullName.hint">(חובה, אותיות בלבד, עד 100 תווים)</span>
+                    <span class="form-label__locked" data-i18n="form.locked">(נעול)</span>
+                  </label>
+                  <input class="form-control" id="fullName" name="fullName" type="text" autocomplete="name" maxlength="100" required aria-describedby="fullNameError fullNameCount">
+                  <div class="field-meta">
+                    <p class="field-error" id="fullNameError" hidden><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-error"/></svg><span></span></p>
+                    <p class="field-count" id="fullNameCount"><span data-count-for="fullName">0</span><span data-i18n="form.fullName.countAfter"> מתוך 100</span></p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="employeeId">
+                    <span class="form-label__text" data-i18n="form.employeeId.label">מספר אישי</span>
+                    <span class="form-label__hint" data-i18n="form.employeeId.hint">(חובה, ספרות בלבד, עד 9 ספרות)</span>
+                    <span class="form-label__locked" data-i18n="form.locked">(נעול)</span>
+                  </label>
+                  <input class="form-control" id="employeeId" name="employeeId" type="text" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="9" required aria-describedby="employeeIdError employeeIdCount">
+                  <div class="field-meta">
+                    <p class="field-error" id="employeeIdError" hidden><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-error"/></svg><span></span></p>
+                    <p class="field-count" id="employeeIdCount"><span data-count-for="employeeId">0</span><span data-i18n="form.employeeId.countAfter"> מתוך 9</span></p>
+                  </div>
+                </div>
+              </div>
+
+              <fieldset class="quiz-question" id="q1" data-question="q1">
+                <legend class="quiz-question__title" data-i18n="quiz.q1.title">1. מה המפגע לעוברים במקום?</legend>
+                <p class="quiz-question__hint" data-i18n="quiz.hint.single">יש לבחור תשובה אחת.</p>
+                <label class="choice"><input class="form-check-input" type="radio" name="q1" value="a"><span data-i18n="quiz.q1.option.a">השלט הצהוב שעומד בפנים</span></label>
+                <label class="choice"><input class="form-check-input" type="radio" name="q1" value="b"><span data-i18n="quiz.q1.option.b">השלולית ליד הכיור והכבל שמתוח בכניסה</span></label>
+                <label class="choice"><input class="form-check-input" type="radio" name="q1" value="c"><span data-i18n="quiz.q1.option.c">האנשים שמגיעים להפסקה</span></label>
+                <div class="feedback-slot" role="status"></div>
+              </fieldset>
+
+              <fieldset class="quiz-question" id="q2" data-question="q2">
+                <legend class="quiz-question__title" data-i18n="quiz.q2.title">2. מה עושים לפני שהאנשים מגיעים?</legend>
+                <p class="quiz-question__hint" data-i18n="quiz.hint.single">יש לבחור תשובה אחת.</p>
+                <label class="choice"><input class="form-check-input" type="radio" name="q2" value="a"><span data-i18n="quiz.q2.option.a">מורידים את השלט, כי הניקיון הסתיים</span></label>
+                <label class="choice"><input class="form-check-input" type="radio" name="q2" value="b"><span data-i18n="quiz.q2.option.b">מבקשים מכולם להיזהר וממשיכים לחדר הבא</span></label>
+                <label class="choice"><input class="form-check-input" type="radio" name="q2" value="c"><span data-i18n="quiz.q2.option.c">מייבשים את השלולית, מפנים את הכבל מהכניסה ומשאירים את השלט עד שהרצפה יבשה</span></label>
+                <div class="feedback-slot" role="status"></div>
+              </fieldset>
+
+              <fieldset class="quiz-question" id="q3" data-question="q3">
+                <legend class="quiz-question__title" data-i18n="quiz.q3.title">3. מה בודקים לפני שמורידים את הסימון וההפרדה?</legend>
+                <p class="quiz-question__hint" data-i18n="quiz.hint.multi">יש לסמן את כל התשובות הנכונות.</p>
+                <label class="choice"><input class="form-check-input" type="checkbox" name="q3" value="a"><span data-i18n="quiz.q3.option.a">הרצפה יבשה, גם בפינות וליד הכניסה</span></label>
+                <label class="choice"><input class="form-check-input" type="checkbox" name="q3" value="b"><span data-i18n="quiz.q3.option.b">הגיעה השעה שנקבעה לסיום המשמרת</span></label>
+                <label class="choice"><input class="form-check-input" type="checkbox" name="q3" value="c"><span data-i18n="quiz.q3.option.c">אין ציוד או כבלים במעבר</span></label>
+                <label class="choice"><input class="form-check-input" type="checkbox" name="q3" value="d"><span data-i18n="quiz.q3.option.d">אין כרגע תנועה במקום</span></label>
+                <div class="feedback-slot" role="status"></div>
+              </fieldset>
+
+              <div class="quiz__actions">
+                <button type="submit" class="btn btn-brand" id="checkButton" data-i18n="quiz.check">בדיקת התשובות</button>
+                <button type="button" class="btn btn-plain" id="restartButton" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-restart"/></svg>
+                  <span data-i18n="quiz.restart">מתחילים מחדש</span>
+                </button>
+                <div class="quiz__summary" id="quizSummary" role="status" tabindex="-1">
+                  <div id="summaryIncomplete" hidden>
+                    <p class="quiz__summary-title quiz__summary-title--error" data-i18n="summary.incompleteTitle">עוד לא נבדק. צריך להשלים:</p>
+                    <ul class="missing-list list-unstyled" id="missingList"></ul>
+                  </div>
+                  <div id="summaryResult" hidden>
+                    <p class="quiz__summary-title"><span data-i18n="summary.scoreBefore">תשובות נכונות: </span><span id="scoreValue">0</span><span data-i18n="summary.scoreAfter"> מתוך 3.</span></p>
+                    <p class="quiz__summary-text quiz__summary-text--strong" data-pass-note="passed" hidden data-i18n="summary.passed">בדיקת ההבנה הושלמה בהצלחה.</p>
+                    <p class="quiz__summary-text quiz__summary-text--strong" data-pass-note="failed" hidden data-i18n="summary.failed">הפעם זה לא הספיק. כדי לעבור צריך לפחות 2 תשובות נכונות מתוך 3.</p>
+                    <p class="quiz__summary-text" id="partialNote" hidden data-i18n="summary.partialNote">תשובה חלקית לא נספרת כנכונה.</p>
+                    <p class="quiz__summary-text" data-i18n="summary.lockedNote">התשובות נבדקו וננעלו. כדי לענות שוב, מתחילים מחדש. השם והמספר האישי נשמרים.</p>
+                    <!-- Was the result stored in the learning management system? main.js shows the one message that is true. -->
+                    <div class="lms-status" id="lmsStatus" hidden>
+                      <p class="lms-status__message" data-lms-state="saved" data-tone="correct" data-i18n="lms.saved">התשובות, הציון והסטטוס נשמרו במערכת הלמידה.</p>
+                      <p class="lms-status__message" data-lms-state="failed" data-tone="wrong">
+                        <span data-i18n="lms.failed">התוצאות לא נשמרו במערכת הלמידה. יש לבדוק את החיבור לרשת ולנסות שוב.</span>
+                        <button type="button" class="btn btn-plain btn-compact" id="lmsRetryButton" data-i18n="lms.retry">שמירה חוזרת</button>
+                      </p>
+                      <p class="lms-status__message" data-lms-state="offline" data-tone="missing" data-i18n="lms.offline">היחידה פתוחה מחוץ למערכת הלמידה, ולכן התוצאות לא נשמרות.</p>
+                      <p class="lms-status__message" data-lms-state="review" data-tone="missing" data-i18n="lms.review">היחידה פתוחה במצב צפייה, ולכן התוצאות לא נשמרות.</p>
+                      <p class="lms-status__message" data-lms-state="practiceOnly" data-tone="missing" data-i18n="lms.practiceOnly">התוצאות של הבדיקה הראשונה כבר נשמרו במערכת הלמידה. הבדיקה הזאת היא תרגול, והיא לא נשמרה. לניסיון חדש נכנסים מחדש מעמוד הקורס.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <span class="site-footer__logo"><img src="images/logo-naki.png" alt="נקי" data-i18n-alt="brand.name" width="444" height="320" loading="lazy"></span>
+          <p class="site-footer__tagline"><span data-i18n="brand.tagline1">שירותי ניקיון</span><br><span data-i18n="brand.tagline2">למשרדים</span></p>
+        </div>
+        <nav aria-label="ניווט תחתון" data-i18n-aria-label="footer.navLabel">
+          <ul class="site-footer__links list-unstyled">
+            <li><a class="site-footer__link" href="#before" data-i18n="step.before">לפני</a></li>
+            <li><a class="site-footer__link" href="#during" data-i18n="step.during">במהלך</a></li>
+            <li><a class="site-footer__link" href="#after" data-i18n="step.after">אחרי</a></li>
+            <li><a class="site-footer__link" href="#check" data-i18n="step.check">בדיקת הבנה</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__credits" id="credits"><strong data-i18n="footer.creditsTitle">קרדיטים וזכויות יוצרים.</strong><span data-i18n="footer.creditsText"> האיורים והלוגו נוצרו בבינה מלאכותית, בכלי Higgsfield. גופן: Heebo, ברישיון OFL. מסגרת העיצוב: Bootstrap 5.3, ברישיון MIT.</span></p>
+    </div>
+  </footer>
+
+  <!-- One feedback box, cloned by main.js for every answer -->
+  <template id="feedbackTemplate">
+    <div class="feedback">
+      <svg class="icon feedback__icon" aria-hidden="true"><use/></svg>
+      <div>
+        <strong class="feedback__title"></strong>
+        <span class="feedback__text"></span>
+        <strong class="feedback__risk"></strong>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <!-- The course's SCORM helper library (pipwerks), unchanged. It must load before main.js. -->
+  <script src="js/SCORM_API_wrapper.js" defer></script>
+  <!-- The text tables of the unit (languages and texts by key). They must load before main.js. -->
+  <script src="js/translations.js?v=2" defer></script>
+  <script src="js/main.js?v=2" defer></script>
+</body>
+</html>

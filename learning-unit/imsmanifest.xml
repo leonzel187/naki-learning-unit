@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SCORM 1.2 package description. The LMS reads this file first: it names the unit and lists every file in it. -->
+<manifest identifier="naki-slip-trip-prevention" version="1.0"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2">
+
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <organizations default="naki-organization">
+    <organization identifier="naki-organization">
+      <title>נקי - מנקים ושומרים על העוברים במקום</title>
+      <item identifier="naki-unit-item" identifierref="naki-unit-resource" isvisible="true">
+        <title>מנקים ושומרים על העוברים במקום</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <resources>
+    <!-- One SCO (a page that talks to the LMS). "href" is the page the LMS opens. -->
+    <resource identifier="naki-unit-resource" type="webcontent" adlcp:scormType="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="css/bootstrap.rtl.min.css"/>
+      <file href="css/bootstrap.min.css"/>
+      <file href="css/style.css"/>
+      <file href="js/bootstrap.bundle.min.js"/>
+      <file href="js/SCORM_API_wrapper.js"/>
+      <file href="js/translations.js"/>
+      <file href="js/main.js"/>
+      <file href="images/favicon.svg"/>
+      <file href="images/logo-naki.png"/>
+      <file href="images/hero.jpg"/>
+      <file href="images/before.jpg"/>
+      <file href="images/after.jpg"/>
+      <file href="images/coffee.jpg"/>
+      <file href="images/corridor.jpg"/>
+      <file href="images/pov-corridor.jpg"/>
+      <file href="images/pov-door.jpg"/>
+      <file href="images/door-solved.jpg"/>
+      <file href="images/cart-blocked.jpg"/>
+      <file href="images/cart-solved.jpg"/>
+    </resource>
+  </resources>
+</manifest>
