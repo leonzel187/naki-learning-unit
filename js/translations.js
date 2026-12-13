@@ -1,23 +1,11 @@
 /* ==========================================================================
-   Naki learning unit - text tables
-   Loaded before main.js. Holds data only: the list of languages and the texts
-   of each language, by key. main.js reads a text with t('key').
-
-   Where the Hebrew texts are written
-   - Texts that are part of the page (titles, paragraphs, buttons, image
-     descriptions) are written once, in index.html. Each one is marked there
-     with data-i18n="key". main.js copies them into the Hebrew table when the
-     page loads, so they are not repeated in this file.
-   - Texts that the script writes while the learner works (feedback, picture
-     captions, error messages) are written below.
-
-   The Russian table holds every key: the ones from index.html and the ones below.
-   A "{name}" place inside a text is filled by the script.
+   Naki Learning Unit - i18n Dictionary
+   Both TRANSLATIONS.he and TRANSLATIONS.ru store the full keyset so
+   language switching stays predictable even when browser auto-translate runs.
    ========================================================================== */
 
 'use strict';
 
-// The language of the texts in index.html. A key that is missing in another language falls back to it.
 const DEFAULT_LANGUAGE = 'he';
 
 // Every language of the unit: its name as shown on the language switch (always in the language itself),
@@ -30,18 +18,15 @@ const LANGUAGES = {
 
 const TRANSLATIONS = {
   he: {
-    // Greeting by first name, and the navigation label of the section that is on screen
     'greeting.withName': 'שלום {name}!',
     'nav.currentStep': 'כאן עכשיו',
 
-    // Feedback box: the name of each result, and the line about the remaining risk
     'tone.correct': 'נכון',
     'tone.partial': 'נכון חלקית',
     'tone.wrong': 'לא נכון',
     'tone.missing': 'חסרה תשובה',
     'feedback.risk': 'הסיכון שנשאר: {risk}',
 
-    // Practice question of hazard 1 (the door): feedback and remaining risk for each option
     'practice.door.feedback.a': 'היוצאים מהחדר רואים את הסימון לפני הצעד הראשון, ויש להם לאן ללכת.',
     'practice.door.risk.a': 'נמוך. הסימון נשאר עד שהרצפה יבשה.',
     'practice.door.feedback.b': 'השלט הזה מגן רק על מי שמגיעים לאורך המסדרון.',
@@ -49,7 +34,6 @@ const TRANSLATIONS = {
     'practice.door.feedback.c': 'זה עוזר רק כל עוד עומדים שם. כשחוזרים לנקות, הדלת שוב לא מסומנת.',
     'practice.door.risk.c': 'בינוני. צריך סימון שנשאר במקום גם כשלא עומדים לידו.',
 
-    // Practice question of hazard 2 (the cart and the cable)
     'practice.cart.feedback.a': 'המעבר נפתח, אבל הכבל עדיין חוצה אותו.',
     'practice.cart.risk.a': 'בינוני. אפשר למעוד על הכבל.',
     'practice.cart.feedback.b': 'המעבר החלופי פנוי ואין על מה למעוד.',
@@ -57,7 +41,6 @@ const TRANSLATIONS = {
     'practice.cart.feedback.c': 'מי שעוקפים את העגלה נדחקים אל הרצפה הרטובה או נתקלים בכבל.',
     'practice.cart.risk.c': 'גבוה. גם החלקה וגם מעידה.',
 
-    // Practice question of the "after" section
     'practice.after.feedback.a': 'הרצפה עדיין מחליקה, ועכשיו שום דבר לא מזהיר מפניה.',
     'practice.after.risk.a': 'גבוה.',
     'practice.after.feedback.b': 'השוליים והפינות עדיין לחים, ושם דורכים היוצאים מהחדרים.',
@@ -78,18 +61,15 @@ const TRANSLATIONS = {
     'stage.caption.cart-blocked': 'מי שמגיעים לכאן נתקלים בעגלה ובכבל. כדי לעבור נדחקים אל הרצפה הרטובה.',
     'stage.caption.cart-solved': 'אחרי הטיפול: העגלה והכבל צמודים לקיר, והמעבר פנוי.',
 
-    // Assessment form: error messages of the two text fields
     'form.fullName.empty': 'יש לכתוב שם מלא.',
     'form.fullName.invalid': 'שם מלא כולל אותיות בלבד, לפחות 2.',
     'form.employeeId.empty': 'יש לכתוב מספר אישי.',
     'form.employeeId.invalid': 'מספר אישי כולל ספרות בלבד, עד 9 ספרות.',
 
-    // Assessment form: a question with no answer (by input type), and its name in the list of missing items
     'quiz.missing.radio': 'יש לבחור תשובה אחת.',
     'quiz.missing.checkbox': 'יש לסמן לפחות תשובה אחת.',
     'quiz.problemLabel': 'שאלה {number}',
 
-    // Assessment form: feedback of the single-choice questions, one text for each option
     'quiz.q1.feedback.a': 'השלט מזהיר מפני המפגע, הוא לא המפגע. הסיכון שנשאר: השלולית והכבל עדיין במקום.',
     'quiz.q1.feedback.b': 'שניהם על המסלול של הנכנסים: על הכבל מועדים, ועל השלולית מחליקים.',
     'quiz.q1.feedback.c': 'האנשים הם מי שעלולים להיפגע. המפגע הוא מה שנמצא על הרצפה: השלולית והכבל.',
@@ -102,7 +82,173 @@ const TRANSLATIONS = {
     'quiz.q3.feedback.correct': 'רצפה יבשה ומעבר פנוי: השטח בטוח, ואפשר להוריד את הסימון.',
     'quiz.q3.feedback.partial': 'חלק מהבחירה נכון. שעה או מסדרון ריק לא אומרים שהרצפה בטוחה. בודקים שני דברים: שהרצפה יבשה ושהמעבר פנוי.',
     'quiz.q3.feedback.partialMissing': 'נכון, אבל חסר עוד דבר אחד. בודקים שני דברים: שהרצפה יבשה ושהמעבר פנוי.',
-    'quiz.q3.feedback.wrong': 'הסיכון שנשאר: גבוה. הרצפה עלולה להיות רטובה גם כשהמשמרת נגמרה וגם כשאין תנועה במקום.'
+    'quiz.q3.feedback.wrong': 'הסיכון שנשאר: גבוה. הרצפה עלולה להיות רטובה גם כשהמשמרת נגמרה וגם כשאין תנועה במקום.',
+
+    // Static HTML copy stored explicitly so browser auto-translate cannot pollute the Hebrew dictionary
+    'meta.title': 'נקי - מנקים ושומרים על העוברים במקום',
+    'skipLink': 'דילוג לתוכן',
+    'brand.tagline1': 'שירותי ניקיון',
+    'brand.tagline2': 'למשרדים',
+    'brand.homeLabel': 'נקי, שירותי ניקיון למשרדים. לראש העמוד',
+    'nav.menuLabel': 'תפריט',
+    'step.before': 'לפני',
+    'step.during': 'במהלך',
+    'step.after': 'אחרי',
+    'step.check': 'בדיקת הבנה',
+    'nav.duration': 'כ-10 דקות',
+    'notice.standalone.title': 'לתשומת לב: אין חיבור למערכת הלמידה',
+    'notice.standalone.text': 'אפשר ללמוד ולתרגל כרגיל, אבל מכיוון שהיחידה נפתחה מחוץ למערכת הלמידה, התשובות והציון לא יישמרו.',
+    'notice.review.title': 'זהירות, מצב צפייה!',
+    'notice.review.text': 'התשובות והציון לא יישמרו. לניסיון חדש נכנסים מחדש מעמוד הקורס.',
+    'greeting.general': 'שלום, טוב שהגעת!',
+    'hero.chip': 'יחידת הדרכה לעובדות ולעובדים חדשים',
+    'hero.title': 'מנקים ושומרים על העוברים במקום',
+    'hero.lead': 'בזמן הניקיון אנשים ממשיכים ללכת. כאן לומדים לזהות מה מסכן אותם, ולבחור איך לצמצם את הסיכון.',
+    'hero.start': 'מתחילים',
+    'hero.note': '3 שלבים ובדיקת הבנה בסוף',
+    'hero.goalsTitle': 'בסוף היחידה נדע',
+    'hero.goal1': 'לזהות מפגע לעוברים במקום',
+    'hero.goal2': 'לבחור דרך לצמצם את החשיפה אליו',
+    'hero.caseLabel': 'המקרה שלנו',
+    'hero.caseTitle': 'ניקוי מסדרון במשרדי לקוח',
+    'before.title': 'מתאמים ונערכים',
+    'route.during.text': 'מסמנים, מפרידים, משאירים מעבר',
+    'route.after.text': 'בודקים שהשטח בטוח',
+    'route.check.text': 'מקרה נוסף ושלוש שאלות',
+    'before.chip': '01 · לפני',
+    'before.lead': 'ניקיון בטוח מתחיל לפני שהמגב נוגע ברצפה. ארבעה דברים שעושים עוד לפני שמתחילים לשטוף.',
+    'before.card1.title': 'מתאמים עם האחראים באתר',
+    'before.card1.text': 'שואלים מתי יש תנועה במסדרון ומתי ישיבות מסתיימות, ובוחרים זמן שקט יותר.',
+    'before.card2.title': 'מתכננים מעבר חלופי',
+    'before.card2.text': 'מחליטים מראש מאיפה אנשים יעברו בזמן הניקיון, ומוודאים שהדרך הזאת פנויה.',
+    'before.card3.title': 'בודקים מאיפה אנשים מגיעים',
+    'before.card3.text': 'לא רק מקצות המסדרון. גם מכל חדר שהדלת שלו נפתחת אל האזור שמנקים. מול כל דלת כזאת שמים שלט.',
+    'before.card4.title': 'מכינים סימון והפרדה',
+    'before.card4.text': 'שלטים ומחסומים לכל כניסה לאזור, עוד לפני שמתחילים לשטוף.',
+    'method.eyebrow': 'שיטת העבודה',
+    'method.title': 'מנקים בחצאים',
+    'method.text': 'חצי רוחב בכל פעם. כך תמיד נשאר נתיב יבש לעוברים במקום, גם באמצע העבודה.',
+    'method.diagramLabel': 'תרשים: קודם מנקים חצי אחד של המסדרון והחצי השני נשאר נתיב יבש, ואחר כך מחליפים',
+    'label.wetFloor': 'רצפה רטובה',
+    'method.dryLane': 'נתיב יבש',
+    'method.swap': 'כשהחצי הראשון יבש, מחליפים',
+    'during.chip': '02 · במהלך',
+    'during.title': 'מי עוד עוברים כאן?',
+    'during.progressBefore': 'טופלו ',
+    'during.progressAfter': ' מתוך 2 מפגעים',
+    'during.lead': 'בוחרים מפגע, רואים אותו בעיניים של העוברים במקום, ומחליטים מה לעשות.',
+    'stage.tab.overview': 'המסדרון כולו',
+    'hazard.door.short': 'מפגע 1',
+    'hazard.door.tabDetail': ': רצפה רטובה מול הדלת',
+    'hazard.doneLabel': '(טופל)',
+    'hazard.cart.short': 'מפגע 2',
+    'hazard.cart.tabDetail': ': עגלה וכבל במעבר',
+    'hazard.door.hotspotLabel': 'מפגע 1: רצפה רטובה מול דלת חדר הישיבות',
+    'hazard.cart.hotspotLabel': 'מפגע 2: עגלה וכבל חוסמים את המעבר',
+    'view.label': 'רואים כמו:',
+    'view.prefix': 'מי ש',
+    'view.corridor': 'הולכים במסדרון',
+    'view.door': 'יוצאים מחדר הישיבות',
+    'task.eyebrow': 'המשימה',
+    'task.title': 'בחירת מפגע',
+    'task.text': 'יש ללחוץ על עיגול צהוב בתמונה, או לבחור מהרשימה.',
+    'hazard.door.title': 'רצפה רטובה מול דלת חדר הישיבות',
+    'hazard.cart.title': 'עגלה וכבל חוסמים את המעבר',
+    'legend.sign': 'שלט אזהרה',
+    'legend.cable': 'כבל',
+    'next.afterSection': 'ממשיכים לשלב "אחרי"',
+    'practice.door.eyebrow': 'מפגע 1 מתוך 2',
+    'practice.door.question': 'הישיבה עומדת להסתיים. מה עושים?',
+    'practice.door.option.a': 'מציבים שלט ומחסום ממש מול הדלת, ומשאירים ליוצאים נתיב יבש',
+    'practice.door.option.b': 'מסתפקים בשלט שכבר עומד בקצה המסדרון',
+    'practice.door.option.c': 'עומדים ליד הדלת ומזהירים את היוצאים בקול',
+    'practice.door.next': 'למפגע 2',
+    'practice.cart.eyebrow': 'מפגע 2 מתוך 2',
+    'practice.cart.question': 'זה הצד שבו אנשים אמורים לעבור בזמן הניקיון. מה עושים?',
+    'practice.cart.option.a': 'מזיזים רק את העגלה הצידה',
+    'practice.cart.option.b': 'מצמידים את העגלה לקיר, מעבירים את הכבל לאורך הקיר ומשאירים מעבר פנוי',
+    'practice.cart.option.c': 'משאירים כך. אפשר לעקוף',
+    'practice.cart.next': 'למפגע 1',
+    'after.chip': '03 · אחרי',
+    'after.title': 'השלט יורד אחרון',
+    'after.lead': 'לפני שמחזירים את האזור לשימוש רגיל, בודקים שהשטח בטוח ושלא נשארו בו מכשולים.',
+    'after.step1.title': 'בודקים שהרצפה יבשה',
+    'after.step1.text': 'בכל המקטע. גם בפינות וגם מול הדלתות.',
+    'after.step2.title': 'מפנים ציוד וכבלים',
+    'after.step2.text': 'עגלה, מכונה וכבל יוצאים מהמעבר לפני שהסימון יורד.',
+    'after.step3.title': 'מורידים סימון והפרדה',
+    'after.step3.text': 'רק עכשיו. השלט הוא הדבר האחרון שעוזב את המסדרון.',
+    'practice.after.eyebrow': 'מה עושים?',
+    'practice.after.title': 'השטיפה הסתיימה. הרצפה עדיין לחה.',
+    'practice.after.text': 'יש עוד קומה לנקות, והזמן לוחץ.',
+    'practice.after.option.a': 'מורידים את השלטים ועוברים לקומה הבאה',
+    'practice.after.option.b': 'מייבשים רק את מרכז המסדרון ומורידים את השלטים',
+    'practice.after.option.c': 'משאירים את הסימון, מפנים ציוד, וחוזרים לבדוק כשהרצפה יבשה',
+    'check.chip': '04 · בדיקת הבנה',
+    'check.title': 'מקרה נוסף: פינת הקפה',
+    'case.label': 'המצב',
+    'case.text': 'רצפת פינת הקפה נשטפה. ליד הכיור נשארה שלולית קטנה, וכבל השואב מתוח לרוחב הכניסה. בעוד כמה דקות צוות המשרד יוצא להפסקה.',
+    'form.fullName.label': 'שם מלא',
+    'form.fullName.hint': '(חובה, אותיות בלבד, עד 100 תווים)',
+    'form.locked': '(נעול)',
+    'form.fullName.countAfter': ' מתוך 100',
+    'form.employeeId.label': 'מספר אישי',
+    'form.employeeId.hint': '(חובה, ספרות בלבד, עד 9 ספרות)',
+    'form.employeeId.countAfter': ' מתוך 9',
+    'quiz.q1.title': '1. מה המפגע לעוברים במקום?',
+    'quiz.hint.single': 'יש לבחור תשובה אחת.',
+    'quiz.q1.option.a': 'השלט הצהוב שעומד בפנים',
+    'quiz.q1.option.b': 'השלולית ליד הכיור והכבל שמתוח בכניסה',
+    'quiz.q1.option.c': 'האנשים שמגיעים להפסקה',
+    'quiz.q2.title': '2. מה עושים לפני שהאנשים מגיעים?',
+    'quiz.q2.option.a': 'מורידים את השלט, כי הניקיון הסתיים',
+    'quiz.q2.option.b': 'מבקשים מכולם להיזהר וממשיכים לחדר הבא',
+    'quiz.q2.option.c': 'מייבשים את השלולית, מפנים את הכבל מהכניסה ומשאירים את השלט עד שהרצפה יבשה',
+    'quiz.q3.title': '3. מה בודקים לפני שמורידים את הסימון וההפרדה?',
+    'quiz.hint.multi': 'יש לסמן את כל התשובות הנכונות.',
+    'quiz.q3.option.a': 'הרצפה יבשה, גם בפינות וליד הכניסה',
+    'quiz.q3.option.b': 'הגיעה השעה שנקבעה לסיום המשמרת',
+    'quiz.q3.option.c': 'אין ציוד או כבלים במעבר',
+    'quiz.q3.option.d': 'אין כרגע תנועה במקום',
+    'quiz.check': 'בדיקת התשובות',
+    'quiz.restart': 'מתחילים מחדש',
+    'summary.incompleteTitle': 'עוד לא נבדק. צריך להשלים:',
+    'summary.scoreBefore': 'תשובות נכונות: ',
+    'summary.scoreAfter': ' מתוך 3.',
+    'summary.passed': 'בדיקת ההבנה הושלמה בהצלחה.',
+    'summary.failed': 'הפעם זה לא הספיק. כדי לעבור צריך לפחות 2 תשובות נכונות מתוך 3.',
+    'summary.partialNote': 'תשובה חלקית לא נספרת כנכונה.',
+    'summary.lockedNote': 'התשובות נבדקו וננעלו. כדי לענות שוב, מתחילים מחדש. השם והמספר האישי נשמרים.',
+    'lms.saved': 'התשובות, הציון והסטטוס נשמרו במערכת הלמידה.',
+    'lms.failed': 'התוצאות לא נשמרו במערכת הלמידה. יש לבדוק את החיבור לרשת ולנסות שוב.',
+    'lms.retry': 'שמירה חוזרת',
+    'lms.offline': 'היחידה פתוחה מחוץ למערכת הלמידה, ולכן התוצאות לא נשמרות.',
+    'lms.review': 'היחידה פתוחה במצב צפייה, ולכן התוצאות לא נשמרות.',
+    'lms.practiceOnly': 'התוצאות של הבדיקה הראשונה כבר נשמרו במערכת הלמידה. הבדיקה הזאת היא תרגול, והיא לא נשמרה. לניסיון חדש נכנסים מחדש מעמוד הקורס.',
+    'footer.creditsTitle': 'קרדיטים וזכויות יוצרים.',
+    'footer.creditsText': ' האיורים והלוגו נוצרו בבינה מלאכותית, בכלי Higgsfield. גופן: Heebo, ברישיון OFL. מסגרת העיצוב: Bootstrap 5.3, ברישיון MIT.',
+    'hero.photoAlt': 'שטיפת מסדרון במשרד. בקדמת התמונה שלט אזהרה צהוב על רצפה רטובה, ושני אנשים עוברים בצד היבש.',
+    'before.photoAlt': 'תיאום עם האחראים במשרד לפני תחילת העבודה. בצד עגלת ניקיון, שני שלטי אזהרה ומחסום, מוכנים להצבה.',
+    'stage.alt.overview': 'המסדרון במבט מלמעלה. אדם יוצא מדלת חדר הישיבות ישר אל מקטע רצפה רטוב, ושלט אחד עומד בקצה הרחוק של המקטע. בהמשך המסדרון עגלת ניקיון, מכונת ניקוי וכבל שחוצה את המעבר.',
+    'stage.alt.pov-corridor': 'המסדרון מנקודת המבט של ההולכים בו: שלט האזהרה הצהוב נראה בבירור לפני הרצפה הרטובה.',
+    'stage.alt.pov-door': 'המסדרון מנקודת המבט של היוצאים מחדר הישיבות: רצפה רטובה ממש מעבר לסף הדלת, ושום שלט לא נראה.',
+    'stage.alt.door-solved': 'אחרי הטיפול, מהדלת של חדר הישיבות: שלט אזהרה ומחסום עומדים ממש מול הדלת, לפני הרצפה הרטובה.',
+    'stage.alt.cart-blocked': 'המסדרון מנקודת המבט של המגיעים אל הציוד: עגלת ניקיון עומדת באמצע המסדרון, כבל כתום חוצה את כל רוחב הרצפה, ולידם רצפה רטובה.',
+    'stage.alt.cart-solved': 'אחרי הטיפול: העגלה והמכונה צמודות לקיר, הכבל עובר לאורך הקיר, ורוב רוחב המסדרון פנוי ויבש.',
+    'after.photoAlt': 'בדיקה ביד שהרצפה יבשה. שלט האזהרה עדיין עומד במקום, והעגלה צמודה לקיר.',
+    'case.imageAlt': 'פינת קפה במבט מלמעלה. ליד הכיור שלולית קטנה, וכבל כתום מתוח לרוחב הכניסה. שני אנשים עם כוסות מתקרבים לכניסה.',
+    'brand.name': 'נקי',
+    'nav.mainLabel': 'ניווט ראשי',
+    'language.switchLabel': 'בחירת שפה',
+    'route.label': 'מסלול היחידה',
+    'stage.tabsLabel': 'בחירת מצב',
+    'legend.label': 'מקרא התמונה',
+    'footer.navLabel': 'ניווט תחתון',
+    'meta.description': 'יחידת הדרכה של כ-10 דקות לצוות הניקיון של נקי: איך לזהות מפגעי החלקה ומעידה לעוברים באזור ניקיון, ואיך לצמצם את הסיכון לפני העבודה, במהלכה ואחריה.',
+    'meta.keywords': 'נקי, הדרכת בטיחות, ניקיון משרדים, רצפה רטובה, מניעת החלקה, מניעת מעידה, שלט אזהרה',
+    'meta.author': 'קבוצה 31, HIT',
+    'meta.siteName': 'נקי - שירותי ניקיון למשרדים',
+    'meta.shareDescription': 'יחידת הדרכה של כ-10 דקות: מזהים מה מסכן את העוברים באזור ניקיון, ובוחרים איך לצמצם את הסיכון.'
   },
 
   // Russian: a pilot translation. The polite plural form ("вы") is used, so the texts do not depend on gender.

@@ -141,7 +141,6 @@ p {
 
 /* ---------- 3. Shared pieces ---------- */
 
-/* Icons come from the SVG sprite in index.html and take the text color */
 /* An arrow that means "forward" is drawn pointing left, which is forward in Hebrew.
    In a left-to-right language it is turned over. */
 [dir="ltr"] .icon--directional {
@@ -304,6 +303,10 @@ button:focus-visible,
   height: 2.75rem;
 }
 
+.brand__tagline-line {
+  display: block;
+}
+
 .brand__tagline {
   display: none;
   padding-inline-start: 0.75rem;
@@ -420,7 +423,6 @@ button:focus-visible,
   font-weight: 900;
 }
 
-/* The section that is on screen now (set by main.js) */
 .nav-step[aria-current="true"] {
   border-color: var(--color-ink);
   background: var(--color-brand-soft);
@@ -482,7 +484,6 @@ button:focus-visible,
   background: repeating-linear-gradient(-45deg, var(--color-brand) 0 var(--tape-stripe), var(--color-ink) var(--tape-stripe) calc(var(--tape-stripe) * 2));
 }
 
-/* The sign leans a little, as if it was just put down */
 .lms-notice__sign {
   flex: none;
   width: 3rem;
@@ -685,7 +686,6 @@ button:focus-visible,
   font-size: var(--fs-xl);
 }
 
-/* Bootstrap cards, restyled through the card variables */
 .info-card,
 .focus-card,
 .step-item,
@@ -758,12 +758,77 @@ button:focus-visible,
 }
 
 .method-diagram {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   width: 100%;
   max-width: 32.5rem;
-  height: auto;
-  margin-inline: auto;
+  margin: 0 auto;
   font-family: var(--font-main);
+}
+
+.method-diagram__panel {
+  border: 3px solid #13232E;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #F8FAFB;
+}
+
+.method-diagram__lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+
+.method-diagram__lane--wet {
+  background: #BEE3F5;
+  border-bottom: 2px dashed #13232E;
+}
+
+.method-diagram__lane--dry-top {
+  border-bottom: 2px dashed #13232E;
+}
+
+.method-diagram__lane--wet-bottom {
+  border-bottom: 0;
+}
+
+.method-diagram__waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.method-diagram__label {
+  position: relative;
+  z-index: 1;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0B3F55;
+  line-height: 1.25;
+}
+
+.method-diagram__arrow {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+}
+
+.method-diagram__swap {
+  margin: 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #3C4A54;
 }
 
 .step-list {
@@ -991,7 +1056,6 @@ button:focus-visible,
   flex: 1 1 auto;
 }
 
-/* Bootstrap radio buttons that look like a two-part switch */
 .view-switch__option {
   --bs-btn-padding-x: 0.75rem;
   --bs-btn-padding-y: 0;
@@ -1088,7 +1152,6 @@ button:focus-visible,
   font-weight: 800;
 }
 
-/* A solved hazard: the label takes the colors of a correct answer */
 .status-pill[data-tone] {
   background: var(--tone-bg);
   color: var(--tone-text);
@@ -1232,7 +1295,6 @@ button:focus-visible,
   box-shadow: none;
 }
 
-/* Locked quiz rows (after the check) */
 .choice:has(input:disabled) {
   color: var(--color-text-muted);
   cursor: not-allowed;

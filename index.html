@@ -16,25 +16,19 @@
   <meta property="og:description" content="יחידת הדרכה של כ-10 דקות: מזהים מה מסכן את העוברים באזור ניקיון, ובוחרים איך לצמצם את הסיכון." data-i18n-content="meta.shareDescription">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-  <!-- Font: Heebo (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5.3.3 from a local copy, so the unit also works without internet. Then the unit's own stylesheet.
-       The page starts in Hebrew with the right-to-left build. For a left-to-right language main.js loads
-       the regular build (css/bootstrap.min.css) in its place. -->
+  <!-- Local Bootstrap 5.3.3 (RTL default; main.js swaps to LTR build for Russian) -->
   <link href="css/bootstrap.rtl.min.css" rel="stylesheet" id="bootstrapStyles">
-  <!-- "?v=2" is the version of the unit's own files (here and on translations.js and main.js below).
-       Moodle tells the browser to keep these files for 90 days, under the same address after every upload,
-       so a browser that saw an older version would keep running the old code. Raise the number by one
-       in all three places before every new upload, and the browser loads the new files. -->
-  <link href="css/style.css?v=2" rel="stylesheet">
+  <!-- Cache-busting query string (?v=3) for Moodle's 90-day static asset cache; bump across CSS/JS on re-upload -->
+  <link href="css/style.css?v=3" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link" href="#intro" data-i18n="skipLink">דילוג לתוכן</a>
 
-  <!-- Icon sprite: each icon is drawn once here and reused with <use> -->
+  <!-- Reusable SVG icon sprite -->
   <svg class="d-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-menu" viewBox="0 0 24 24"><path stroke-width="2.4" d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="icon-close" viewBox="0 0 24 24"><path stroke-width="2.4" d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -56,17 +50,21 @@
     <symbol id="icon-tone-missing" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" stroke-width="3" stroke-dasharray="5 4"/><path stroke-width="3" d="M14 8v7"/><circle cx="14" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></symbol>
   </svg>
 
-  <!-- ===== Header: logo, main navigation and the unit's intro ===== -->
+  <!-- Header, primary navigation, and hero -->
   <header class="site-header">
     <nav class="navbar navbar-expand-lg fixed-top site-nav" id="mainNav" aria-label="ניווט ראשי" data-i18n-aria-label="nav.mainLabel">
       <div class="container">
-        <a class="navbar-brand brand" href="#top" aria-label="נקי, שירותי ניקיון למשרדים. לראש העמוד" data-i18n-aria-label="brand.homeLabel">
-          <img class="brand__logo" src="images/logo-naki.png" alt="" width="444" height="320">
-          <span class="brand__tagline"><span data-i18n="brand.tagline1">שירותי ניקיון</span><br><span data-i18n="brand.tagline2">למשרדים</span></span>
+        <a class="navbar-brand brand" href="#top">
+          <img class="brand__logo" src="images/logo-naki.png" alt="נקי" data-i18n-alt="brand.name" width="444" height="320">
+          <span class="brand__tagline">
+            <span class="brand__tagline-line" data-i18n="brand.tagline1">שירותי ניקיון</span>
+            <span class="brand__tagline-line" data-i18n="brand.tagline2">למשרדים</span>
+          </span>
         </a>
-        <!-- Language switch. main.js adds one button for each language of the unit (the list is in translations.js). -->
-        <div class="language-switch" id="languageSwitch" role="group" aria-label="בחירת שפה" data-i18n-aria-label="language.switchLabel"></div>
-        <button class="navbar-toggler menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="תפריט" data-i18n-aria-label="nav.menuLabel">
+        <!-- Language toggle buttons are populated dynamically from LANGUAGES in translations.js -->
+        <div class="language-switch" id="languageSwitch" role="group" translate="no" aria-label="בחירת שפה" data-i18n-aria-label="language.switchLabel"></div>
+        <button class="navbar-toggler menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false">
+          <span class="visually-hidden" data-i18n="nav.menuLabel">תפריט</span>
           <svg class="icon menu-toggle__icon menu-toggle__icon--open" aria-hidden="true"><use href="#icon-menu"/></svg>
           <svg class="icon menu-toggle__icon menu-toggle__icon--close" aria-hidden="true"><use href="#icon-close"/></svg>
         </button>
@@ -87,9 +85,8 @@
 
     <div class="hero" id="top">
       <div class="container">
-        <!-- Shown by main.js when the results will not be saved: outside the LMS, or in the LMS's review mode -->
+        <!-- Displayed outside LMS or in SCORM review/browse mode -->
         <div class="alert lms-notice" id="lmsNotice" role="status" hidden>
-          <!-- The yellow floor sign from the unit's own story, drawn in SVG -->
           <svg class="lms-notice__sign" viewBox="0 0 64 72" aria-hidden="true">
             <path d="M21 5h22l13 62H8Z" fill="#FFC72C" stroke="#13232E" stroke-width="3" stroke-linejoin="round"/>
             <rect x="26" y="11" width="12" height="5" rx="2.5" fill="#13232E"/>
@@ -109,7 +106,7 @@
         </div>
         <div class="row align-items-center gy-5 gx-lg-5">
           <div class="col-lg-6 order-2 order-lg-1" id="intro" tabindex="-1">
-            <!-- A general greeting. Inside the LMS, main.js replaces it with a greeting by first name, for example "שלום דנה!" -->
+            <!-- Replaced with first-name greeting when valid cmi.core.student_name is available -->
             <p class="hero__greeting" id="greeting" data-i18n="greeting.general">שלום, טוב שהגעת!</p>
             <p class="section-chip" data-i18n="hero.chip">יחידת הדרכה לעובדות ולעובדים חדשים</p>
             <h1 class="hero__title" data-i18n="hero.title">מנקים ושומרים על העוברים במקום</h1>
@@ -184,7 +181,7 @@
 
   <main id="main">
 
-    <!-- ===== Content block 1: before the work ===== -->
+    <!-- Stage 1: Preparation before cleaning -->
     <section class="unit-section unit-section--surface" id="before" aria-labelledby="beforeTitle">
       <div class="container">
         <div class="row align-items-center gy-4 gx-lg-5">
@@ -246,25 +243,30 @@
                 <p class="focus-card__text" data-i18n="method.text">חצי רוחב בכל פעם. כך תמיד נשאר נתיב יבש לעוברים במקום, גם באמצע העבודה.</p>
               </div>
               <div class="col-lg-7">
-                <svg class="method-diagram" viewBox="0 0 400 236" role="img" aria-label="תרשים: קודם מנקים חצי אחד של המסדרון והחצי השני נשאר נתיב יבש, ואחר כך מחליפים" data-i18n-aria-label="method.diagramLabel">
-                  <rect x="8" y="8" width="384" height="88" rx="10" fill="#F8FAFB" stroke="#13232E" stroke-width="3"/>
-                  <path d="M18 10H382A8 8 0 0 1 390 18V52H10V18A8 8 0 0 1 18 10Z" fill="#BEE3F5"/>
-                  <path d="M60 30q16-7 34 0M290 28q16-7 34 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-                  <text x="200" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="#0B3F55" data-i18n="label.wetFloor">רצפה רטובה</text>
-                  <path d="M10 52H390" stroke="#13232E" stroke-width="2" stroke-dasharray="7 6"/>
-                  <text x="200" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="#0B3F55" data-i18n="method.dryLane">נתיב יבש</text>
-                  <path d="M66 86H326" stroke="#0E5A78" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M66 79 52 86 66 93Z" fill="#0E5A78"/>
-                  <text x="200" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#3C4A54" data-i18n="method.swap">כשהחצי הראשון יבש, מחליפים</text>
-                  <rect x="8" y="140" width="384" height="88" rx="10" fill="#F8FAFB" stroke="#13232E" stroke-width="3"/>
-                  <path d="M10 184H390V218A8 8 0 0 1 382 226H18A8 8 0 0 1 10 218Z" fill="#BEE3F5"/>
-                  <path d="M60 204q16-7 34 0M290 202q16-7 34 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-                  <text x="200" y="211" text-anchor="middle" font-size="16" font-weight="800" fill="#0B3F55" data-i18n="label.wetFloor">רצפה רטובה</text>
-                  <path d="M10 184H390" stroke="#13232E" stroke-width="2" stroke-dasharray="7 6"/>
-                  <text x="200" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#0B3F55" data-i18n="method.dryLane">נתיב יבש</text>
-                  <path d="M66 174H326" stroke="#0E5A78" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M66 167 52 174 66 181Z" fill="#0E5A78"/>
-                </svg>
+                <figure class="method-diagram">
+                  <figcaption class="visually-hidden" data-i18n="method.diagramLabel">תרשים: קודם מנקים חצי אחד של המסדרון והחצי השני נשאר נתיב יבש, ואחר כך מחליפים</figcaption>
+                  <div class="method-diagram__panel">
+                    <div class="method-diagram__lane method-diagram__lane--wet">
+                      <svg class="method-diagram__waves" viewBox="0 0 380 42" aria-hidden="true"><path d="M50 22q16-7 34 0M280 20q16-7 34 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+                      <span class="method-diagram__label" data-i18n="label.wetFloor">רצפה רטובה</span>
+                    </div>
+                    <div class="method-diagram__lane method-diagram__lane--dry">
+                      <span class="method-diagram__label" data-i18n="method.dryLane">נתיב יבש</span>
+                      <svg class="method-diagram__arrow" viewBox="0 0 380 18" aria-hidden="true"><path d="M56 9H324" stroke="#0E5A78" stroke-width="4" stroke-linecap="round"/><path d="M56 2 42 9 56 16Z" fill="#0E5A78"/></svg>
+                    </div>
+                  </div>
+                  <p class="method-diagram__swap" data-i18n="method.swap">כשהחצי הראשון יבש, מחליפים</p>
+                  <div class="method-diagram__panel">
+                    <div class="method-diagram__lane method-diagram__lane--dry method-diagram__lane--dry-top">
+                      <span class="method-diagram__label" data-i18n="method.dryLane">נתיב יבש</span>
+                      <svg class="method-diagram__arrow" viewBox="0 0 380 18" aria-hidden="true"><path d="M56 9H324" stroke="#0E5A78" stroke-width="4" stroke-linecap="round"/><path d="M56 2 42 9 56 16Z" fill="#0E5A78"/></svg>
+                    </div>
+                    <div class="method-diagram__lane method-diagram__lane--wet method-diagram__lane--wet-bottom">
+                      <svg class="method-diagram__waves" viewBox="0 0 380 42" aria-hidden="true"><path d="M50 22q16-7 34 0M280 20q16-7 34 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+                      <span class="method-diagram__label" data-i18n="label.wetFloor">רצפה רטובה</span>
+                    </div>
+                  </div>
+                </figure>
               </div>
             </div>
           </div>
@@ -272,7 +274,7 @@
       </div>
     </section>
 
-    <!-- ===== Content block 2 and the interactive component: the corridor stage ===== -->
+    <!-- Stage 2: Interactive corridor hazard stage -->
     <section class="unit-section stage-section" id="during" aria-labelledby="duringTitle">
       <div class="container">
         <div class="stage-section__head">
@@ -284,7 +286,7 @@
         </div>
         <p class="stage-section__lead" id="stageLead" data-i18n="during.lead">בוחרים מפגע, רואים אותו בעיניים של העוברים במקום, ומחליטים מה לעשות.</p>
 
-        <!-- Tabs (Bootstrap pills): the same choice as the yellow circles on the picture, reachable by keyboard -->
+        <!-- Keyboard-accessible tab counterpart to the visual hotspots -->
         <ul class="nav nav-pills stage-tabs" id="stageTabs" role="tablist" aria-label="בחירת מצב" data-i18n-aria-label="stage.tabsLabel">
           <li class="nav-item" role="presentation">
             <button class="nav-link active" id="tab-overview" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#pane-overview" aria-controls="pane-overview" aria-selected="true" data-stage="overview" data-i18n="stage.tab.overview">המסדרון כולו</button>
@@ -313,8 +315,8 @@
               <img class="stage__image" data-stage-image="cart-blocked" src="images/cart-blocked.jpg" width="1600" height="893" alt="המסדרון מנקודת המבט של המגיעים אל הציוד: עגלת ניקיון עומדת באמצע המסדרון, כבל כתום חוצה את כל רוחב הרצפה, ולידם רצפה רטובה." data-i18n-alt="stage.alt.cart-blocked">
               <img class="stage__image" data-stage-image="cart-solved" src="images/cart-solved.jpg" width="1600" height="893" alt="אחרי הטיפול: העגלה והמכונה צמודות לקיר, הכבל עובר לאורך הקיר, ורוב רוחב המסדרון פנוי ויבש." data-i18n-alt="stage.alt.cart-solved">
               <div id="stageHotspots">
-                <button type="button" class="hotspot hotspot--door" data-open-hazard="door" aria-label="מפגע 1: רצפה רטובה מול דלת חדר הישיבות" data-i18n-aria-label="hazard.door.hotspotLabel">1</button>
-                <button type="button" class="hotspot hotspot--cart" data-open-hazard="cart" aria-label="מפגע 2: עגלה וכבל חוסמים את המעבר" data-i18n-aria-label="hazard.cart.hotspotLabel">2</button>
+                <button type="button" class="hotspot hotspot--door" data-open-hazard="door"><span aria-hidden="true">1</span><span class="visually-hidden" data-i18n="hazard.door.hotspotLabel">מפגע 1: רצפה רטובה מול דלת חדר הישיבות</span></button>
+                <button type="button" class="hotspot hotspot--cart" data-open-hazard="cart"><span aria-hidden="true">2</span><span class="visually-hidden" data-i18n="hazard.cart.hotspotLabel">מפגע 2: עגלה וכבל חוסמים את המעבר</span></button>
               </div>
             </div>
             <div class="stage-controls">
@@ -417,7 +419,7 @@
       </div>
     </section>
 
-    <!-- ===== Content block 3: after the work ===== -->
+    <!-- Stage 3: Closing checklist and practice -->
     <section class="unit-section" id="after" aria-labelledby="afterTitle">
       <div class="container">
         <div class="row align-items-center gy-4 gx-lg-5">
@@ -476,7 +478,7 @@
       </div>
     </section>
 
-    <!-- ===== Assessment form ===== -->
+    <!-- Stage 4: SCORM-graded assessment -->
     <section class="unit-section unit-section--surface" id="check" aria-labelledby="checkTitle">
       <div class="container">
         <div class="row justify-content-center">
@@ -573,7 +575,6 @@
                     <p class="quiz__summary-text quiz__summary-text--strong" data-pass-note="failed" hidden data-i18n="summary.failed">הפעם זה לא הספיק. כדי לעבור צריך לפחות 2 תשובות נכונות מתוך 3.</p>
                     <p class="quiz__summary-text" id="partialNote" hidden data-i18n="summary.partialNote">תשובה חלקית לא נספרת כנכונה.</p>
                     <p class="quiz__summary-text" data-i18n="summary.lockedNote">התשובות נבדקו וננעלו. כדי לענות שוב, מתחילים מחדש. השם והמספר האישי נשמרים.</p>
-                    <!-- Was the result stored in the learning management system? main.js shows the one message that is true. -->
                     <div class="lms-status" id="lmsStatus" hidden>
                       <p class="lms-status__message" data-lms-state="saved" data-tone="correct" data-i18n="lms.saved">התשובות, הציון והסטטוס נשמרו במערכת הלמידה.</p>
                       <p class="lms-status__message" data-lms-state="failed" data-tone="wrong">
@@ -614,7 +615,7 @@
     </div>
   </footer>
 
-  <!-- One feedback box, cloned by main.js for every answer -->
+  <!-- Cloned by main.js to render practice and quiz feedback -->
   <template id="feedbackTemplate">
     <div class="feedback">
       <svg class="icon feedback__icon" aria-hidden="true"><use/></svg>
@@ -627,10 +628,9 @@
   </template>
 
   <script src="js/bootstrap.bundle.min.js" defer></script>
-  <!-- The course's SCORM helper library (pipwerks), unchanged. It must load before main.js. -->
+  <!-- Load order required: pipwerks SCORM wrapper and translations before main.js -->
   <script src="js/SCORM_API_wrapper.js" defer></script>
-  <!-- The text tables of the unit (languages and texts by key). They must load before main.js. -->
-  <script src="js/translations.js?v=2" defer></script>
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/translations.js?v=3" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </body>
 </html>

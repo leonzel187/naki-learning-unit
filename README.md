@@ -1,164 +1,108 @@
-# מנקים ושומרים על העוברים במקום
+# Naki: Cleaning Safely Around Passersby
 
-יחידת לימוד רספונסיבית לאינטרנט, כ-10 דקות, בעברית וברוסית. היחידה מתחברת למערכת למידה (LMS) בתקן SCORM 1.2.
+A responsive Hebrew (RTL) and Russian (LTR) web learning unit built for **Naki**, a simulated office cleaning contractor, and packaged for SCORM 1.2 deployment in Moodle. It takes about 10 minutes to complete.
 
-תרגיל אמצע, קורס תכנות 3, HIT. קבוצה 31.
+This is the Midterm Project for **Programming 3** at the Faculty of Instructional Technologies, Holon Institute of Technology (HIT), **Group 31**.
 
-## על היחידה
+- **Live Demo (GitHub Pages):** https://leonzel187.github.io/naki-learning-unit/
+- **Repository:** https://github.com/leonzel187/naki-learning-unit/
 
-הלקוח (מדומה) הוא "נקי", קבלן ניקיון. איש הקשר: אורן להב.
+## Learning Unit Overview
 
-היחידה מיועדת לעובדי ניקיון. היא מלמדת איך מנקים מקום ציבורי בלי שמי שעובר בו יחליק או ימעד.
+The unit is aimed at office cleaning staff working in active buildings. It walks through how to spot slip and trip hazards for passersby across four stages:
 
-היחידה בנויה מארבעה שלבים, לפי סדר העבודה:
+| Stage | Title (HE) | What It Covers |
+| :--- | :--- | :--- |
+| 1. Before | מתאמים ונערכים | Four preparation steps before mopping, plus the "clean in halves" method |
+| 2. During | מי עוד עוברים כאן? | Interactive corridor scene with two clickable hazards (wet floor near a door, cart and cable in a walkway), a worker/passerby view toggle, and immediate feedback |
+| 3. After | השלט יורד אחרון | Three closing steps and a practice question about damp floors |
+| 4. Check | מקרה נוסף: פינת הקפה | Graded form with full name, employee ID, 2 single-choice questions, and 1 multi-select question |
 
-| שלב | כותרת | מה עושים בו |
-|---|---|---|
-| 1. לפני | מתאמים ונערכים | ארבעה דברים שעושים לפני שמתחילים לשטוף, והשיטה "מנקים בחצאים" |
-| 2. במהלך | מי עוד עוברים כאן? | רכיב אינטראקטיבי: מסדרון ושני מפגעים (רצפה רטובה מול דלת, עגלה וכבל במעבר). בוחרים פתרון לכל מפגע ומקבלים משוב |
-| 3. אחרי | השלט יורד אחרון | שלושה צעדים לסיום, ושאלת תרגול: מה עושים כשהרצפה עדיין לחה |
-| 4. בדיקת הבנה | מקרה נוסף: פינת הקפה | טופס הערכה עם שם, מספר עובד ושלוש שאלות |
+### Assessment & Scoring
+- **Inputs:** Two validated text fields (full name and a 1 to 9 digit employee ID), two single-choice radio questions, and one multi-select checkbox question.
+- **Validation:** Missing answers and invalid formats show inline messages right next to the field, and graded questions return separate feedback for correct, partial, or wrong choices.
+- **Passing Threshold:** **67%** (at least 2 of 3 questions fully correct), rounded to a whole percentage.
 
-### טופס ההערכה
+### Bilingual Support (Hebrew & Russian)
+- Learners can switch between **עברית (RTL)** and **Русский (LTR)** from the top navigation bar.
+- Switching updates the page copy, `lang` and `dir` attributes, ARIA labels, image `alt` text, and swaps between Bootstrap's RTL and LTR stylesheets without losing styling mid-load.
+- The chosen language is stored in `cmi.suspend_data` inside an LMS, or in `localStorage` when opened standalone.
+- Copy uses gender-neutral plural phrasing in both languages ("we" in Hebrew, polite "вы" in Russian). When the LMS supplies a valid student name, the hero greeting uses their first name.
 
-- **סוגי שאלות:** שתי שאלות בחירה יחידה (כפתורי רדיו) ושאלה אחת של בחירה מרובה (תיבות סימון).
-- **סוגי שדות:** שני שדות טקסט (שם מלא ומספר עובד), כפתורי רדיו ותיבות סימון.
-- **משוב:** יש הודעה נפרדת לשאלה בלי תשובה, לשדה שלא עבר בדיקה, ולתשובה נכונה, חלקית או שגויה.
-- **ציון:** אחוז השאלות הנכונות, מעוגל. ציון עובר: 67, כלומר לפחות 2 מתוך 3.
+## Running the Project
 
-### שפות
+### Standalone (Browser / GitHub Pages)
+Open `index.html` in a browser or visit the GitHub Pages link. Outside an LMS, the unit still works end-to-end and shows a top banner letting the learner know their answers are not being saved.
 
-- היחידה מוצגת בעברית (מימין לשמאל) או ברוסית (משמאל לימין).
-- מחליפים שפה בכפתור "עברית / Русский" בראש העמוד.
-- כל העמוד מתחלף: הטקסטים, כיוון הקריאה, תכונת `lang` וגרסת Bootstrap המתאימה לכיוון.
-- **איפה הבחירה נשמרת:**
-  - בתוך ה-LMS: יחד עם ההתקדמות של הלומד.
-  - מחוץ ל-LMS: בזיכרון של הדפדפן (`localStorage`).
-- **פנייה ללומד:**
-  - אם ה-LMS מעביר שם, פונים ללומד בשם הפרטי בלבד.
-  - אם אין שם, או שהשם לא נראה כמו שם פרטי, מופיעה ברכה כללית.
-- **ניסוח:** כל הטקסטים מנוסחים בלשון רבים, "אנחנו", כדי שיתאימו לכל המגדרים.
+### Moodle (SCORM 1.2)
+Zip the root contents of this repository so `imsmanifest.xml` sits at the top level of the archive, then upload it as a **SCORM package** activity in Moodle.
 
-## הרצה
+> **Cache note:** Before uploading an updated package to Moodle, bump the `?v=` query string on `style.css`, `translations.js`, and `main.js` in `index.html` so browsers fetch the new files instead of cached ones.
 
-### מחוץ ל-LMS
+## SCORM 1.2 Data Reporting
 
-פותחים את `learning-unit/index.html` בדפדפן. היחידה עובדת, ומודיעה שהתוצאות לא נשמרות במערכת למידה.
+| SCORM 1.2 Field | Behavior |
+| :--- | :--- |
+| `cmi.core.lesson_status` | Starts as `incomplete` on first launch, then updates to `passed` (>= 67) or `failed` after grading. Once `passed`, it is never downgraded. |
+| `cmi.core.score.raw` (`0` to `100`) | Rounded percentage score (`min: 0`, `max: 100`). |
+| `cmi.interactions` | Six interaction entries: `employee_name`, `employee_id`, `Q1_identify_hazard`, `Q2_before_break`, `Q3_before_removing_signs`, and `unit_language` (`he` or `ru`). |
+| `cmi.suspend_data` | ASCII-only JSON holding the active language, practice answers, form values, quiz state, lock state, and submission flag. |
+| `cmi.core.lesson_location` | Last visited section anchor for resuming where the learner left off. |
+| `cmi.core.session_time` | Elapsed session duration in `HHHH:MM:SS` format. |
 
-### ב-LMS מדומה (לבדיקות)
+Progress saves on form edits and grading so refreshing the page does not wipe learner work. If the device goes offline right before submitting, the unit flags the save error and shows a **Retry Save** button. Clicking **Start Over** within the same attempt runs in practice-only mode so Moodle only receives one clean interaction set per attempt. In `review` and `browse` modes, nothing is written back to the LMS.
 
-כלי הבדיקה צריך שרת מקומי, כי הוא קורא את היחידה מתוך מסגרת (iframe) באותו אתר. מריצים מתיקיית הפרויקט:
+## Project Structure
 
-```
-python -m http.server 5181
-```
-
-ופותחים בדפדפן את `http://localhost:5181/tools/lms-simulator/index.html`.
-
-אפשרויות בכתובת:
-
-| אפשרות | מה היא עושה |
-|---|---|
-| `?name=` | שם הלומד ש-LMS מעביר |
-| `?id=` | מספר הלומד |
-| `?mode=review` | מצב סקירה: ה-LMS לא שומר דבר |
-| `?fail=commit` | ה-LMS מסרב לשמור |
-| `?fail=set` | ה-LMS מסרב לקבל ערכים |
-
-### ב-Moodle
-
-1. בונים את החבילה (בסעיף הבא).
-2. מעלים את `dist/naki-learning-unit-scorm12.zip` כפעילות "חבילת לומדה - SCORM".
-
-## בניית חבילת ה-SCORM
-
-מתיקיית הפרויקט:
-
-```
-python tools/build-scorm-package.py
+```text
+.
+├── imsmanifest.xml            # SCORM 1.2 package manifest
+├── index.html                 # Entry page (semantic HTML and Hebrew default copy)
+├── README.md                  # Project documentation
+├── css/
+│   ├── bootstrap.rtl.min.css  # Bootstrap 5.3.3 (RTL)
+│   ├── bootstrap.min.css      # Bootstrap 5.3.3 (LTR)
+│   └── style.css              # Custom styles and CSS variables
+├── js/
+│   ├── bootstrap.bundle.min.js
+│   ├── SCORM_API_wrapper.js   # pipwerks SCORM API Wrapper (unmodified)
+│   ├── translations.js        # Complete Hebrew and Russian string dictionaries
+│   └── main.js                # Navigation, corridor stage, quiz, i18n, and SCORM logic
+└── images/                    # Illustrations, brand logo, and SVG favicon
 ```
 
-הסקריפט אורז את התיקייה `learning-unit` לקובץ `dist/naki-learning-unit-scorm12.zip`, עם `imsmanifest.xml` ברמה העליונה. הוא משתמש רק בספריות הסטנדרטיות של Python.
+## Accessibility (WCAG 2.1)
 
-**לפני כל העלאה חדשה ל-Moodle:**
+- Semantic landmarks (`header`, `nav` with `aria-label`, `main`, `footer`), clean heading order, and a skip-to-content link.
+- Full keyboard support, including direction-aware arrow-key navigation on the corridor stage tabs.
+- Accessible status updates and inline validation with zero `alert()` dialogs, plus clickable error summary links and `aria-invalid` bindings.
+- Semantic HTML markup for the work-method diagram and visually hidden labels so both screen readers and browser auto-translation read every string properly.
 
-- **מספר הגרסה:** מעלים באחד את `?v=` בשלוש הכתובות ב-`index.html` (`style.css`, `translations.js`, `main.js`). Moodle אומר לדפדפן לשמור את הקבצים 90 יום תחת אותה כתובת. בלי מספר חדש, דפדפן שראה גרסה קודמת ימשיך להריץ את הקוד הישן.
-- **קובץ חדש:** אם נוסף ליחידה קובץ, מוסיפים אותו לרשימה ב-`imsmanifest.xml`.
+## Known Limitations
 
-## מה היחידה מדווחת ל-LMS
+- **Offline detection:** Uses `navigator.onLine`. If the device still has network access while the Moodle server itself is down, the browser-side SCORM layer can still report a queued commit as saved.
+- **Russian pilot copy:** The Russian text has not yet been proofread by a native speaker.
+- **Font fallback:** Heebo loads from Google Fonts and falls back to system sans-serif fonts when offline.
 
-| שדה SCORM | תוכן |
-|---|---|
-| `cmi.core.lesson_status` | `incomplete` בכניסה הראשונה. `passed` או `failed` אחרי בדיקת הטופס. לומד שעבר נשאר `passed` |
-| `cmi.core.score.raw` (`min` 0, `max` 100) | הציון בטופס |
-| `cmi.interactions` | שש רשומות: `employee_name`, `employee_id`, `Q1_identify_hazard`, `Q2_before_break`, `Q3_before_removing_signs`, `unit_language` (`he` או `ru`) |
-| `cmi.suspend_data` | ההתקדמות: תשובות, שדות, שאלות התרגול, השפה. משמש לחזרה למקום שבו הלומד עצר |
-| `cmi.core.lesson_location` | השלב האחרון שבו הלומד היה |
-| `cmi.core.session_time` | משך הביקור |
+## Libraries & Credits
 
-**הערות:**
-
-- **מתי היחידה שומרת:** אחרי כל שינוי בטופס, ובבדיקת התשובות. לכן גם רענון של העמוד לא מאבד תשובות.
-- **אין רשת:** אם אין חיבור לרשת בזמן הבדיקה, לא נשלח דבר. מוצגת הודעה עם כפתור "שמירה חוזרת".
-- **בדיקה שנייה:** בדיקה שנייה באותו ניסיון, אחרי "מתחילים מחדש", היא תרגול בלבד. רשומות ב-SCORM 1.2 אי אפשר למחוק, לכן הדוח שומר סט תשובות אחד לכל ניסיון.
-- **מצב סקירה ותצוגה מקדימה:** במצבים `review` ו-`browse` היחידה לא שולחת דבר.
-
-## מבנה הקבצים
-
-```
-learning-unit/            היחידה עצמה (זה מה שנארז לחבילה)
-  index.html              העמוד, כולל הטקסטים בעברית
-  imsmanifest.xml         תיאור החבילה ל-LMS
-  css/style.css           העיצוב של היחידה, עם משתני CSS
-  css/bootstrap.*.css     Bootstrap 5.3.3: גרסה לימין-לשמאל וגרסה לשמאל-לימין
-  js/translations.js      טבלאות הטקסטים: עברית (טקסטים שהקוד כותב) ורוסית (כל הטקסטים)
-  js/main.js              כל ההתנהגות: ניווט, תרגול, טופס, חיבור ל-LMS, שפות
-  js/SCORM_API_wrapper.js ספריית pipwerks לחיבור SCORM, בלי שינוי
-  js/bootstrap.bundle.min.js
-  images/                 איורים, לוגו ואייקון הלשונית
-tools/
-  build-scorm-package.py  בניית קובץ ה-ZIP
-  lms-simulator/          LMS מדומה לבדיקות
-dist/                     החבילה הבנויה
-```
-
-## נגישות
-
-היחידה נבנתה לפי WCAG 2.1. בין השאר:
-
-- **מבנה העמוד:** כותרות לפי סדר, אזורי `header`, `nav` (עם `aria-label`), `main` ו-`footer`, וקישור לדילוג לתוכן.
-- **מקלדת:** כל הרכיבים עובדים מהמקלדת. בלשוניות, מקשי החצים פועלים לפי כיוון הקריאה של השפה.
-- **הודעות:** הודעות המשוב וההודעות על שמירה מוקראות לקורא מסך. אין שימוש ב-`alert()`.
-- **טופס:** בשדות יש תוויות, ושדה שלא עבר בדיקה מסומן כשגוי לקורא מסך (`aria-invalid`). רשימת הבעיות מקשרת לכל שדה ושאלה.
-- **שפה:** תכונות `lang` ו-`dir` מתעדכנות בכל החלפת שפה. גם טקסט חלופי לתמונות ותוויות לקורא מסך מתורגמים.
-- **יחידות מידה:** `rem` ו-`em`.
-
-## מגבלות ידועות
-
-- **זיהוי ניתוק:** הבדיקה של "אין רשת" יודעת רק אם המכשיר מנותק. אם יש רשת אבל השרת של ה-LMS לא זמין, Moodle עלול לענות שהשמירה הצליחה גם כשלא הצליחה.
-- **תרגום:** הנוסח הרוסי עוד לא נבדק על ידי דובר רוסית.
-- **גופן:** הגופן Heebo נטען מ-Google Fonts. בלי אינטרנט מוצג גופן חלופי של המערכת.
-
-## ספריות ונכסים
-
-| נכס | מקור | רישיון |
-|---|---|---|
+| Asset | Source | License |
+| :--- | :--- | :--- |
 | Bootstrap 5.3.3 | https://getbootstrap.com | MIT |
 | pipwerks SCORM API Wrapper 1.1.20180906 | https://github.com/pipwerks/scorm-api-wrapper | MIT |
-| גופן Heebo | https://fonts.google.com/specimen/Heebo | SIL Open Font License |
-| איורים ולוגו (`images/`) | נוצרו בכלי AI: Higgsfield, מודל Nano Banana Pro | לפי תנאי השימוש של Higgsfield |
-| אייקונים, אייקון הלשונית ותרשימים ב-SVG | נכתבו בקוד בעזרת Claude Code | ללא מקור חיצוני |
+| Heebo Font | https://fonts.google.com/specimen/Heebo | SIL Open Font License |
+| Illustrations & Logo (`images/`) | Generated via Higgsfield (Nano Banana Pro) | Higgsfield Terms of Use |
+| SVG Icons & Favicon | Custom inline SVG | Original project work |
 
-הקוד נכתב בעזרת Claude Code. התיעוד המלא של השימוש ב-AI נמצא בנספח של מסמך ההגשה.
+## Release Notes
 
-## גרסאות
+| Version | Date | Summary |
+| :--- | :--- | :--- |
+| 1.0 | 2026-11-24 | Initial SCORM 1.2 LMS integration with scoring, status, individual interactions, and progress resume |
+| 2.0 | 2026-12-10 | Client feedback updates: first-name greeting, gender-neutral phrasing, Russian LTR toggle with persistence and LMS reporting, refresh-safe saving, offline retry button, and cache-busting query versions |
+| 2.1 | 2026-12-11 | Final submission packaging: clean root SCORM layout, English code comments and README, semantic HTML work-method diagram, explicit Hebrew dictionary, and Chrome Auto-Translate conflict fixes |
 
-| גרסה | תאריך | מה השתנה |
-|---|---|---|
-| 1 | 2026-11-24 | חיבור ל-LMS בתקן SCORM 1.2: דיווח ציון, סטטוס ותשובות, וחזרה להתקדמות שמורה |
-| 2 | 2026-12-10 | בקשות הלקוח: פנייה בשם הפרטי, ניסוח שמתאים לכל המגדרים, ושפה שנייה (רוסית) עם בחירה גלויה. הבחירה נשמרת ומדווחת ל-LMS. תיקונים: תשובות נשמרות לפני רענון, הודעת כשל כשאין רשת, ומספר גרסה לקבצים נגד מטמון ישן |
+## Team (Group 31)
 
-## הקבוצה
-
-- לאון זלויצקי
-- אורי שריקי
+- **Leon Zelvitsky** (לאון זלויצקי)
+- **Ori Shriki** (אורי שריקי)

@@ -1,41 +1,22 @@
 /* ==========================================================================
-   Naki learning unit - page behavior
-   Plain JavaScript on top of Bootstrap's own scripts (menu collapse and tabs).
-   The texts are not written here: they come from the text tables (translations.js,
-   loaded before this file) and from index.html, and are read with t('key').
-   The learning management system is reached through the pipwerks SCORM wrapper
-   (SCORM_API_wrapper.js), which is loaded before this file and is not changed.
-
-   Contents
-   1. Content data: answer keys and rules
-   2. Shared helpers (page state, texts by key, feedback box)
-   3. Main navigation
-   4. Practice questions (two hazards and the "after" question)
-   5. Corridor stage (pictures, hotspots, progress)
-   6. Assessment form (validation, grading, lock and restart)
-   7. Learning management system (connect, learner details, report answers, score and status,
-      save and restore progress)
-   8. Language (collect the texts of the page, the language switch, keep the choice)
+   Naki Learning Unit - Core Controller
+   Vanilla JS paired with Bootstrap 5 (collapse/tabs), translations.js (i18n),
+   and the unmodified pipwerks SCORM 1.2 API wrapper (SCORM_API_wrapper.js).
    ========================================================================== */
 
 'use strict';
 
 /* ---------- 1. Content data ---------- */
 
-// The result of each practice option. The first key matches data-practice in the HTML, the second matches data-option.
-// The texts of the options and of their feedback are in the text tables, under "practice.<question>...".
 const PRACTICE_TONES = {
   door: { a: 'correct', b: 'wrong', c: 'partial' },
   cart: { a: 'partial', b: 'correct', c: 'wrong' },
   after: { a: 'wrong', b: 'partial', c: 'correct' }
 };
 
-// The two hazards of the corridor stage, in the order of their numbers
 const HAZARD_IDS = ['door', 'cart'];
 
-// Assessment answer key. "correct" lists the right option values.
 // "lmsId" is the name of the question in the LMS report (no spaces, no Hebrew).
-// The feedback texts are in the text tables, under "quiz.<question>.feedback...".
 const QUIZ_ANSWERS = {
   q1: { lmsId: 'Q1_identify_hazard', correct: ['b'] },
   q2: { lmsId: 'Q2_before_break', correct: ['c'] },
@@ -45,13 +26,10 @@ const QUIZ_ANSWERS = {
 // The longest answer text that SCORM 1.2 accepts in one record
 const MAX_RESPONSE_LENGTH = 255;
 
-// The language of the unit is reported to the LMS as one more record, under this name
 const LANGUAGE_LMS_ID = 'unit_language';
 
-// Outside the LMS the chosen language is kept in the browser, under this name
 const LANGUAGE_STORAGE_KEY = 'naki-unit-language';
 
-// The lowest score (0 to 100) that counts as passing the quiz: two correct answers out of three
 const PASSING_SCORE = 67;
 
 // A first name: letters only, at least 2, with an apostrophe or a hyphen allowed inside (for example ז'אן-פייר).
@@ -68,7 +46,6 @@ const FIELD_RULES = {
 
 /* ---------- 2. Shared helpers ---------- */
 
-// Page state that is not already kept by the form controls themselves
 const state = {
   language: DEFAULT_LANGUAGE,   // the language of the texts on the page
   firstName: '',         // the learner's first name from the LMS, for the greeting
@@ -97,7 +74,6 @@ function t(key, values = {}) {
 
 const feedbackTemplate = document.getElementById('feedbackTemplate');
 
-// Fills a feedback slot with one box: icon, tone name, explanation and (for practice questions) the remaining risk
 function showFeedback(slot, tone, text, risk) {
   const box = feedbackTemplate.content.firstElementChild.cloneNode(true);
   const riskLine = box.querySelector('.feedback__risk');
@@ -176,7 +152,6 @@ function isSolved(practiceId) {
   return Boolean(pick) && PRACTICE_TONES[practiceId][pick] === 'correct';
 }
 
-// Shows the feedback of the chosen option of one practice question, in the current language
 function showPracticeFeedback(group) {
   const practiceId = group.dataset.practice;
   const pick = state.practicePicks[practiceId];
@@ -189,7 +164,6 @@ function showPracticeFeedback(group) {
   );
 }
 
-// Marks the chosen option, colors it by its result and shows the feedback under the options
 function choosePracticeOption(group, chosenOption) {
   const practiceId = group.dataset.practice;
   const tone = PRACTICE_TONES[practiceId][chosenOption.dataset.option];
@@ -223,7 +197,6 @@ function initPractice() {
 
 /* ---------- 5. Corridor stage ---------- */
 
-// Which picture fits the open tab, the chosen viewpoint and what was already solved
 function getStageImageKey() {
   if (state.stage === 'door') {
     return isSolved('door') ? 'door-solved' : `pov-${state.stageView}`;
@@ -234,7 +207,6 @@ function getStageImageKey() {
   return 'overview';
 }
 
-// Redraws everything around the stage from the current state. Called after every change.
 function updateStage() {
   const section = document.getElementById('during');
   const imageKey = getStageImageKey();
@@ -271,7 +243,6 @@ function updateStage() {
   document.querySelector('#pane-overview [data-next-section]').hidden = !allSolved;
 }
 
-// Opens a hazard tab from outside the tab row (hotspot, list or "next hazard" button) and moves the focus to its title
 function openHazard(hazardId) {
   const tab = document.getElementById(`tab-${hazardId}`);
   const title = document.querySelector(`#pane-${hazardId} .task-panel__title`);
@@ -326,7 +297,6 @@ function initStage() {
 
 /* ---------- 6. Assessment form ---------- */
 
-// The script is loaded with "defer", so these elements already exist when this line runs
 const quizForm = document.getElementById('quizForm');
 const quizTextFields = Array.from(quizForm.querySelectorAll('.form-control'));
 const quizQuestions = Array.from(quizForm.querySelectorAll('[data-question]'));
@@ -335,7 +305,6 @@ function updateCounter(field) {
   quizForm.querySelector(`[data-count-for="${field.id}"]`).textContent = field.value.length;
 }
 
-// Checks one text field against its rule, shows or clears its error message, and returns true when it is valid
 function validateField(field) {
   const rule = FIELD_RULES[field.id];
   const value = field.value.trim();
@@ -354,12 +323,10 @@ function validateField(field) {
   return message === '';
 }
 
-// The option values that are marked in one question, for example ['a', 'c']
 function getChosenValues(question) {
   return Array.from(question.querySelectorAll('input:checked')).map((input) => input.value);
 }
 
-// Compares the marked answers of one question with the answer key and returns the result tone and its text
 function gradeQuestion(question) {
   const questionId = question.dataset.question;
   const key = QUIZ_ANSWERS[questionId];
@@ -386,7 +353,6 @@ function gradeQuestion(question) {
   return { tone, text: t(`quiz.${questionId}.feedback.${feedbackName}`) };
 }
 
-// Lists what still blocks the check. Each item has a label for the summary and the element to focus.
 function collectProblems() {
   const problems = [];
 
@@ -412,7 +378,6 @@ function collectProblems() {
   return problems;
 }
 
-// Shows the list of missing items as links next to the check button
 function showIncomplete(problems) {
   const links = problems.map((problem) => {
     const item = document.createElement('li');
@@ -432,7 +397,6 @@ function showIncomplete(problems) {
   document.getElementById('summaryIncomplete').hidden = problems.length === 0;
 }
 
-// Shows one of the messages about saving the result in the LMS, by its name. An empty name hides them all.
 function showLmsState(lmsState) {
   const box = document.getElementById('lmsStatus');
 
@@ -442,20 +406,17 @@ function showLmsState(lmsState) {
   box.hidden = lmsState === '';
 }
 
-// The quiz score as a percentage: correct answers out of all questions, rounded (0, 33, 67 or 100)
 function getQuizScore(results) {
   const correctCount = results.filter((result) => result.tone === 'correct').length;
   return Math.round((correctCount / results.length) * 100);
 }
 
-// Shows the line that says whether the learner passed the quiz
 function showPassNote(hasPassed) {
   document.querySelectorAll('[data-pass-note]').forEach((note) => {
     note.hidden = note.dataset.passNote !== (hasPassed ? 'passed' : 'failed');
   });
 }
 
-// Shows the result of every question under it, in the current language
 function showQuizFeedback() {
   quizQuestions.forEach((question) => {
     const result = gradeQuestion(question);
@@ -498,7 +459,6 @@ function lockQuiz(reportToLms) {
   }
 }
 
-// Start again: clear the answers and their feedback. The name and employee number stay.
 function restartQuiz() {
   quizQuestions.forEach((question) => {
     clearFeedback(question.querySelector('.feedback-slot'));
@@ -689,12 +649,10 @@ function saveProgress() {
   ].every(Boolean);
 }
 
-// Writes the progress and asks the LMS to store it now
 function storeProgress() {
   return saveProgress() && scormSave();
 }
 
-// The time of day as HH:MM:SS (the SCORM 1.2 time format)
 function formatTimeOfDay(date) {
   return [date.getHours(), date.getMinutes(), date.getSeconds()]
     .map((number) => String(number).padStart(2, '0'))
@@ -749,7 +707,6 @@ function sendInteractionsToLms(interactions) {
   }).every(Boolean);
 }
 
-// The time since the session opened as HHHH:MM:SS (the SCORM 1.2 time span format)
 function formatSessionTime(milliseconds) {
   const totalSeconds = Math.max(0, Math.round(milliseconds / 1000));
   const hours = String(Math.floor(totalSeconds / 3600)).padStart(4, '0');
@@ -811,7 +768,6 @@ function reportQuizToLms(results) {
   return 'failed';
 }
 
-// Puts back the progress that was saved in an earlier visit
 function restoreProgress() {
   let progress = null;
 
@@ -920,18 +876,6 @@ function forEachPageText(handle) {
   });
 }
 
-// The Hebrew texts of the page are written once, in index.html. This copies them into the Hebrew text table,
-// so that every language, Hebrew included, is read in the same way: t('key').
-function collectPageTexts() {
-  const sourceTable = TRANSLATIONS[DEFAULT_LANGUAGE];
-
-  forEachPageText((element, attribute, key) => {
-    if (!(key in sourceTable)) {
-      sourceTable[key] = attribute ? element.getAttribute(attribute) : element.textContent;
-    }
-  });
-}
-
 // Writes again, in the current language, the texts that the script itself put on the page:
 // the greeting, practice feedback, the stage caption and statuses, field errors and quiz feedback
 function refreshDynamicTexts() {
@@ -968,14 +912,12 @@ function loadBootstrapFor(language) {
   currentLink.after(newLink);
 }
 
-// Marks on the language switch which language is in use
 function markCurrentLanguage() {
   document.querySelectorAll('#languageSwitch [data-language]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.language === state.language));
   });
 }
 
-// Switches the whole page to one language: reading direction, the marked texts, and the texts the script wrote
 function applyLanguage(language) {
   state.language = language;
   document.documentElement.lang = language;
@@ -995,19 +937,37 @@ function applyLanguage(language) {
   refreshDynamicTexts();
 }
 
+// Detects when a browser auto-translator (such as Chrome Translate) has rewritten the DOM.
+function isBrowserTranslated() {
+  const root = document.documentElement;
+  return root.classList.contains('translated-ltr')
+    || root.classList.contains('translated-rtl')
+    || Boolean(document.querySelector('font[style], font._mstmutation'));
+}
+
 // The learner picked a language: switch the page and keep the choice.
 // Inside the LMS it is saved with the rest of the progress. Outside the LMS it is kept in the browser.
 function chooseLanguage(language) {
-  applyLanguage(language);
+  const translatedByBrowser = isBrowserTranslated();
+  state.language = language;
+
   if (state.lmsConnected) {
     storeProgress();
+  } else {
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch (error) {
+      // The browser does not allow saving (for example in private mode). The choice then lasts until the page is closed.
+    }
+  }
+
+  // Reloading when browser auto-translate is active clears injected <font> wrappers and prevents
+  // Chrome's translator from feeding the newly switched language into a stale source-language model.
+  if (translatedByBrowser) {
+    window.location.reload();
     return;
   }
-  try {
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-  } catch (error) {
-    // The browser does not allow saving (for example in private mode). The choice then lasts until the page is closed.
-  }
+  applyLanguage(language);
 }
 
 // Outside the LMS: goes back to the language that was chosen on an earlier visit in this browser
@@ -1024,7 +984,6 @@ function restoreBrowserLanguage() {
   }
 }
 
-// Builds the language switch: one button for each language, with the name written in that language
 function initLanguageSwitch() {
   const languageSwitch = document.getElementById('languageSwitch');
 
@@ -1049,8 +1008,6 @@ function initLanguageSwitch() {
 
 /* ---------- Start ---------- */
 
-// The scripts are loaded with "defer", so the page is already parsed and Bootstrap is ready here
-collectPageTexts();
 initLanguageSwitch();
 initNavigation();
 initPractice();

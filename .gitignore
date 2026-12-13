@@ -1,5 +1,8 @@
-# The repository holds the product (learning-unit, the built package, the test tools) and the README.
+# The repository root is the product itself: the same files as the SCORM package.
 # Everything below is the team's working material and is not published.
+
+# Submission bundle (contains personal details)
+/submission/
 
 # Course documents, QA forms and the AI work log (submitted separately, not on GitHub)
 /docs/
@@ -7,9 +10,9 @@
 # Design drafts, mockups and original images
 /design/
 
-# Old archives of earlier versions
-/learning-unit.zip
-/v2.zip
+# Built packages and archives
+/dist/
+*.zip
 
 # AI assistant settings and instructions
 /CLAUDE.md
