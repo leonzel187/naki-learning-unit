@@ -101,6 +101,7 @@ Progress saves on form edits and grading so refreshing the page does not wipe le
 | 1.0 | 2026-11-24 | Initial SCORM 1.2 LMS integration with scoring, status, individual interactions, and progress resume |
 | 2.0 | 2026-12-10 | Client feedback updates: first-name greeting, gender-neutral phrasing, Russian LTR toggle with persistence and LMS reporting, refresh-safe saving, offline retry button, and cache-busting query versions |
 | 2.1 | 2026-12-11 | Final submission packaging: clean root SCORM layout, English code comments and README, semantic HTML work-method diagram, explicit Hebrew dictionary, and Chrome Auto-Translate conflict fixes |
+| 2.2 | 2026-12-13 | Fixed vertical alignment of side-by-side assessment form fields when labels wrap unevenly in Russian (CSS subgrid) and bumped cache-busting query version (`?v=4`) |
 
 ## Team (Group 31)
 
